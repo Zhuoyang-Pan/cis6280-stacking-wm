@@ -205,7 +205,11 @@ def save_policy(path, model, info):
 
 def load_policy(path, device='cpu'):
     ckpt = torch.load(path, map_location=device, weights_only=False)
-    model = DFPolicy(PolicyConfig(**ckpt['config'])).to(device)
+    if ckpt['info'].get('goal'):
+        from assignment.training.training.policy_goal import GoalDFPolicy, GoalPolicyConfig
+        model = GoalDFPolicy(GoalPolicyConfig(**ckpt['config'])).to(device)
+    else:
+        model = DFPolicy(PolicyConfig(**ckpt['config'])).to(device)
     model.load_state_dict(ckpt['state_dict'])
     return model.eval(), ckpt['info']
 

@@ -1,0 +1,310 @@
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{times}
+\usepackage{booktabs,graphicx,amsmath,amssymb}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks,citecolor=blue,linkcolor=blue,urlcolor=blue]{hyperref}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{10pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlength{\parskip}{3pt}
+
+\title{\Large\bfseries Four-Box Stacking with a Latent World Model:\\Better Proposals Beat Better Planning}
+\author{Zhuoyang Pan \quad Ruoxi Zhang\\University of Pennsylvania\\CIS 6280 Final Project}
+\date{}
+
+\begin{document}\sloppy
+\maketitle
+\vspace{-1.5em}
+
+\begin{abstract}
+We work on four-box stacking with a multi-fingered hand, using the released chunk policy, latent
+world model and subgoal images. The baseline planner stacks 1.39 boxes on average. Our submitted
+agent stacks 3.65 on the validation scenes and 3.63 on a set of scenes we held out ourselves,
+with less compute than the baseline. Most of the improvement comes from two simple changes to the
+policy: conditioning it on the subgoal and sampling it at a low temperature. We also spent a
+large part of the project trying to improve the policy by optimizing through the world model,
+including a full loop that refits the model on the new policy's rollouts. This consistently made
+the agent worse, and we report it as a negative result.
+\end{abstract}
+
+\section{Introduction}
+The project provides a simulated Sharpa hand, a JEPA-style latent world model~\cite{lecun2022path},
+an action-chunk policy trained with diffusion forcing~\cite{chen2024diffusion}, and a sequence of
+subgoal images for each scene. The baseline planner samples 16 chunks from the policy, rolls each
+one out in the world model, and executes the chunk whose predicted latent ends closest to the
+current subgoal. It reaches 1.39 boxes, barely above the policy alone (1.27).
+
+When we watched the baseline fail, the chosen chunks usually looked reasonable. The problem was
+bookkeeping. After a slipped grasp the subgoal pointer keeps advancing, and the planner ends up
+asking for a placement while the box is still on the table. Our Planning-track agent fixes this
+without changing any weights and reaches 2.34 boxes (Section~\ref{sec:planner}).
+
+For the Training track our initial plan was to use the world model as a differentiable simulator
+and push gradients through it into the policy, following SuperMimic~\cite{supermimic}. This did
+not work in any form we tried. What worked was more basic: give the policy the subgoal as an
+input, lower the sampling temperature, and add one round of DAgger~\cite{ross2011dagger}. The
+resulting agent reaches 3.65 boxes and is the one we submit (Figure~\ref{fig:rollouts}).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{rollouts.pdf}
+\caption{The submitted agent on two validation scenes, from one of its two cameras. Top: a
+successful episode. Bottom: the most common failure, where the tower falls right after the third
+box is released (step 1013).}\label{fig:rollouts}
+\end{figure}
+
+\section{Setup}
+The agent sees two $128{\times}128$ camera views and the subgoal images of the scene, and outputs
+joint-target increments in chunks of 16 blocks, replanning after each block. It has no access to
+simulator state at test time. We report the mean number of boxes stacked
+(\texttt{mean\_max\_placed}) from the official \texttt{evaluate.py} on the 300 validation scenes,
+averaged over sample seeds 0, 2 and 3.
+
+Since the final score is computed on held-out scenes, we set aside 100 extra scenes from the
+validation distribution and did not use them for any decision. We refer to them as unseen-100
+and use them as a check against overfitting to the validation set.
+
+One practical issue is that the evaluator is not exactly repeatable on our machine. Running the
+same command twice changes the outcome of individual episodes and moves the 300-scene mean by up
+to about 0.1. We therefore do not read much into single-seed differences smaller than that.
+
+\section{Method}
+\subsection{Planner with recovery}\label{sec:planner}
+Our planner extends the released one with four switches. (i) The sampler's initial noise is
+scaled by a temperature below one. (ii) Candidates are penalized for deviating from the rest of
+the previously chosen plan, which avoids switching back and forth between two modes. (iii) If
+the distance to the current subgoal has not improved for 16 blocks, the pointer moves on.
+(iv) A color threshold on the camera image tells which boxes are still at their start position;
+if the pointer has passed a pick that never happened, it is moved back. Everything uses the
+camera images only.
+
+\subsection{Goal-conditioned policy and DAgger}
+The released policy is unconditional, so the planner can only influence it by picking among its
+samples. We retrain the same network with one extra input token, the latent of a frame up to 24
+blocks ahead in the same demonstration (hindsight relabeling~\cite{andrychowicz2017hindsight}).
+At test time this token is the latent of the current subgoal image.
+
+We then run one round of DAgger. The course releases a privileged state-based teacher, which may
+be used during training. We roll out our policy on training scenes, save the simulator state at
+random points, and record what the teacher would do from there. This gives about 25k corrective
+examples, on which we fine-tune briefly together with the original demonstrations.
+
+\subsection{Using the world model for more than ranking}\label{sec:wm}
+We tried to get more out of the world model in three ways. At test time, we refined the sampled
+chunks with CEM~\cite{hafner2019planet} and scored them against later subgoals. At training time,
+we added a loss that rolls a sampled chunk through the frozen world model and backpropagates the
+distance to the goal into the policy. Because the model was trained on the old policy's data, we
+also ran the full loop: collect rollouts of the new policy, refit the model on them, retrain the
+policy through the refit model, and repeat. We did three rounds. Finally, since those rollouts
+contain the true outcome of all 16 candidates at each state, we tried imitating the truly best
+candidate directly, in the style of advantage-weighted regression~\cite{peng2019awr}.
+
+\section{Results}
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}\toprule
+Agent & val-300 & unseen-100 & agent s / episode\\\midrule
+Policy only (released) & 1.27 & -- & 51\\
+Baseline planner & 1.39 & 1.38 & 160\\
+Planner with recovery, released weights & 2.34 & 2.27 & 151\\
++ goal-conditioned policy, temperature 0.1 & 3.58 & 3.61 & 142\\
++ DAgger (\textbf{submitted}) & \textbf{3.65} & \textbf{3.63} & 143\\\bottomrule
+\end{tabular}
+\caption{Mean boxes stacked, averaged over three seeds. Per-seed numbers are in the appendix.}
+\label{tab:main}
+\end{table}
+
+Table~\ref{tab:main} summarizes the progression. The submitted agent stacks all four boxes in
+72\% of the validation episodes, compared with 2\% for the baseline planner. Results on
+unseen-100 are close to the validation results at every step.
+
+\textbf{Planner ablation.} With the released weights, temperature matters most: going back to
+1.0 lowers the score from 2.34 to 1.98. Removing the recovery logic or the coherence term costs
+0.1--0.2 each, and using a single candidate instead of 16 costs 0.45
+(Table~\ref{tab:plan}). So for the released policy, ranking with the world model does help. The
+other ideas listed in the README (CEM, scoring against later subgoals, executing two blocks per
+plan) did not; CEM in particular dropped the score to 1.73.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\linewidth]{curves.pdf}
+\caption{Left: score against sampler temperature (seed 0). Right: score against compute; the
+dotted line marks the limit of three times the baseline.}\label{fig:curves}
+\end{figure}
+
+\textbf{Temperature.} We first evaluated the goal-conditioned policy at 0.7, the value that
+worked for the released policy, and got 3.18. Only late in the project did we sweep it again
+(Figure~\ref{fig:curves}, left). The score keeps improving down to about 0.2 and reaches 3.58 at
+0.1, with the same gain on unseen-100. Our explanation is that a policy which knows its goal
+does not need diverse samples for the planner to choose from.
+
+\textbf{Compute.} For the released policy the score increases with the number of candidates and
+levels off around 16 to 32 (Figure~\ref{fig:curves}, right). For our trained policies it is flat:
+one candidate gives the same score as 16 at about a third of the time. In the final agent the
+world model is therefore mainly used through its encoder, to measure how far the scene is from
+the subgoal image. We still submit the 16-candidate version, which is well within the limit.
+
+\textbf{World-model gradients.} Every variant with a gradient through the world model was worse
+than the policy trained without it (Table~\ref{tab:neg}). Refitting the model on the new policy's
+rollouts helped slightly compared with using the released model, but the best result after three
+rounds was 2.98, against 3.55 without the term, and smaller loss weights were always better. The
+refit model was not a better ranker either. Imitating the truly best candidate gave no gain;
+in the collected data it ends only 17\% closer to the subgoal than an average candidate, so
+there is not much to learn from. More DAgger data and a second DAgger round also did not help.
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lc}\toprule
+Fine-tuning variant (seed 0, temperature 0.1--0.2) & val-300\\\midrule
+Goal-conditioned policy & 3.55\\
++ DAgger from the teacher & 3.64\\
++ imitation of the best of 16 candidates & 3.53\\
++ world-model gradient, model refit once & 2.91\\
++ world-model gradient, model refit twice & 2.98\\\bottomrule
+\end{tabular}
+\caption{Fine-tuning the goal-conditioned policy in different ways. The full list is in the
+appendix.}\label{tab:neg}
+\end{table}
+
+We think the world model is reliable on chunks close to what the policy produces and less
+reliable away from them, and that CEM and gradients both move chunks into that second region.
+This would explain why ranking is harmless while optimizing hurts. We did not test this directly.
+
+\textbf{Failure analysis.} Looking at 900 validation episodes of the goal-conditioned policy,
+67\% stack four boxes, 24\% stop at three, 7\% at two, and the rest place at most one. The three-box
+cases are not timeouts, since there is enough time left for a fourth placement. In most of them
+the tower ends lower than its highest point. From videos of 16 scenes, four of the five
+three-box episodes lose the tower within about 100 steps of placing the third box, when the hand
+opens and pulls away (Figure~\ref{fig:rollouts}, bottom). Failures also depend on the scene: 48
+of the 300 scenes fail with all three seeds. By contrast, the planner with released weights
+loses episodes at every stage (91\%, 73\%, 43\% and 13\% reach one to four boxes).
+
+\section{Limitations}
+The main remaining failure, the tower falling when the third box is released, is not solved, and
+our evidence for it comes from only 16 recorded scenes. Our explanation of why optimizing through
+the world model fails is not verified; comparing its prediction error on sampled and optimized
+chunks would be the right test. We found the low-temperature setting late, so most world-model
+experiments were run at 0.7 and only some were repeated at lower temperature. Several ablation
+numbers are from a single seed.
+
+\section{Conclusion}
+In this task the largest gains came from improving what the policy proposes, through goal
+conditioning, a lower temperature and DAgger. The world model helped the released policy as a
+ranker, but we could not use it to optimize actions or to train the policy, even after refitting
+it on on-policy data.
+
+\section*{Use of AI tools}
+We used Claude Code (Anthropic) for implementation, running experiments and drafting this
+report. We are responsible for the content.
+
+{\small
+\begin{thebibliography}{9}\itemsep1pt
+\bibitem{lecun2022path} Y.~LeCun. A path towards autonomous machine intelligence. OpenReview, 2022.
+\bibitem{chen2024diffusion} B.~Chen, D.~Mart\'i Mons\'o, Y.~Du, M.~Simchowitz, R.~Tedrake, and
+V.~Sitzmann. Diffusion forcing: Next-token prediction meets full-sequence diffusion. In
+\emph{NeurIPS}, 2024.
+\bibitem{supermimic} SuperMimic. arXiv:2610.28480, 2026.
+\bibitem{ross2011dagger} S.~Ross, G.~Gordon, and D.~Bagnell. A reduction of imitation learning
+and structured prediction to no-regret online learning. In \emph{AISTATS}, 2011.
+\bibitem{andrychowicz2017hindsight} M.~Andrychowicz et al. Hindsight experience replay. In
+\emph{NeurIPS}, 2017.
+\bibitem{hafner2019planet} D.~Hafner, T.~Lillicrap, I.~Fischer, R.~Villegas, D.~Ha, H.~Lee, and
+J.~Davidson. Learning latent dynamics for planning from pixels. In \emph{ICML}, 2019.
+\bibitem{peng2019awr} X.~B.~Peng, A.~Kumar, G.~Zhang, and S.~Levine. Advantage-weighted
+regression: Simple and scalable off-policy reinforcement learning. arXiv:1910.00177, 2019.
+\end{thebibliography}}
+
+\clearpage
+\appendix
+\section{Additional results}
+\begin{table}[h]\centering\small
+\begin{tabular}{lcccc}\toprule
+Agent & seed 0 & seed 2 & seed 3 & unseen-100 (0 / 2 / 3)\\\midrule
+Policy only (released) & 1.24 & 1.24 & 1.32 & --\\
+Baseline planner & 1.45 & 1.34 & 1.37 & 1.44 / 1.29 / 1.40\\
+Planner with recovery, released weights & 2.34 & 2.43 & 2.25 & 2.31 / 2.33 / 2.18\\
+Goal-conditioned policy, temperature 0.7 & 3.24 & 3.14 & 3.15 & 2.93 / 3.15 / 3.14\\
+Goal-conditioned policy, temperature 0.1 & 3.55 & 3.59 & 3.60 & 3.62 / 3.64 / 3.58\\
++ DAgger (submitted) & 3.64 & 3.65 & 3.65 & 3.59 / 3.67 / 3.63\\
++ DAgger, one candidate & 3.66 & 3.62 & 3.68 & 3.61 / 3.72 / 3.66\\\bottomrule
+\end{tabular}
+\caption{Per-seed results on val-300 and unseen-100.}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lccc}\toprule
+Released weights, 16 candidates unless noted & seed 0 & seed 2 & seed 3\\\midrule
+Full planner & 2.34 & 2.43 & 2.25\\
+\quad temperature 1.0 instead of 0.7 & 1.98 & 2.04 & 1.91\\
+\quad no patience, no layout check & 2.16 & 2.30 & 2.23\\
+\quad no coherence & -- & 2.18 & 2.18\\
+\quad temperature only & -- & 2.13 & 2.08\\
+\quad ranking without the world-model score & -- & 2.10 & 2.05\\
+\quad one candidate & 1.87 & 1.90 & 1.88\\
+\quad CEM / later subgoals / two blocks per plan & 1.73 / 2.19 / 2.18 & -- & --\\\bottomrule
+\end{tabular}
+\caption{Planner ablation on val-300. A dash means the run was not made for that seed.}
+\label{tab:plan}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{lcc}\toprule
+Variant (val-300, seed 0, 16 candidates) & temp.\ 0.7 & temp.\ 0.1--0.2\\\midrule
+Goal-conditioned policy & 3.24 & 3.55\\
+Same network without the goal token & 2.71 & --\\
++ DAgger from the teacher & 3.33$^*$ & 3.64\\
++ DAgger, three times more data / second round & -- & 3.65--3.67 / 3.62--3.66\\
++ hindsight imitation of its own rollouts & 3.24 & 3.02\\
++ imitation of the best of 16 candidates & 3.18--3.32 & 3.51--3.53\\
++ world-model gradient, released model & 2.60--2.80 & --\\
++ world-model gradient, model refit once & 2.45--2.85 & 2.91\\
++ world-model gradient, lower weights & 2.57 & 2.64\\
++ world-model gradient, model refit twice & 2.85 & 2.98\\
+Action gain 1.15 / 1.3 at test time & 3.05 / 1.22 & --\\\bottomrule
+\end{tabular}
+\caption{All Training-track variants. Ranges are over loss weight, target and batch size.
+$^*$First 100 validation scenes only.}
+\end{table}
+
+\section{Commands}
+Every evaluation number comes from the command below with the arguments in
+Table~\ref{tab:cmd}.
+{\small\begin{verbatim}
+MUJOCO_GL=egl python -m assignment.training.planning.evaluate POLICY \
+  --world-model checkpoints/jepa/smwm-c3/model.pt --target-count 4 --horizon 1795 \
+  --gpus 0,1,2,3 --workers 32 --goals dataset/goals/scripted-val300-every80/goals.npz \
+  --scenes 300 --sample-seeds 0 2 3
+C = {"candidates":16,"temp":T,"tau":0.25,"patience":16,"layout":true,"coherence":1.0}
+\end{verbatim}}
+\begin{table}[h]\centering\small
+\begin{tabular}{ll}\toprule
+Row & Arguments\\\midrule
+Policy only & released policy, \texttt{--kind df}\\
+Baseline planner & released policy, \texttt{--kind goal}\\
+Planner with recovery & released policy, \texttt{--kind plan --configs} $C$ with $T=0.7$\\
+Planner ablations & same, dropping the key from $C$ (\texttt{"wm\_weight":0} for the ranking row)\\
+Goal-conditioned & \texttt{checkpoints/policy/gc-c3/policy.pt --kind plan --configs} $C$, $T=0.1$\\
+Submitted & \texttt{checkpoints/policy/gc-dagger/policy.pt --kind plan --configs} $C$, $T=0.1$\\
+Unseen-100 & goals built from scene seed 103241; \texttt{--start-seed 103241 --scenes 100}\\\bottomrule
+\end{tabular}
+\caption{Arguments behind each row.}\label{tab:cmd}
+\end{table}
+
+Training, DAgger collection and fine-tuning:
+{\footnotesize\begin{verbatim}
+python -m assignment.training.training.policy_goal --cache dataset/derived/jepa-cache-4cube-20k \
+  --latents dataset/derived/latents-smwm-c3 --context 3 --max-sigma 0.04 --batch 1024 \
+  --steps 60000 --out gc-c3
+python -m assignment.training.data.collect_onpolicy_goal --policy gc-c3/policy.pt \
+  --world-model checkpoints/jepa/smwm-c3/model.pt --teacher checkpoints/bc/step-050000.pt \
+  --goals GOALS --scenes 300 --offset 900 --out dataset/dagger-gc-c3
+python -m assignment.training.training.policy_goal (same data arguments) --context 3 \
+  --batch 1024 --init gc-c3/policy.pt --onpolicy dataset/dagger-gc-c3 --onpolicy-batch 256 \
+  --steps 15000 --out gc-dagger
+\end{verbatim}}
+The world-model experiments add \texttt{--wm MODEL --wm-weight W --wm-target hindsight|subgoal}
+to the fine-tuning command; the model is refit with
+\texttt{assignment.training.training.finetune\_onpolicy}. Timing numbers are from a machine with
+four V100s and 32 workers; some single-seed screening runs were made on a second cluster.
+
+\end{document}
