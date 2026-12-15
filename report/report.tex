@@ -104,15 +104,21 @@ candidate directly, in the style of advantage-weighted regression~\cite{peng2019
 
 \section{Results}
 \begin{table}[h]\centering\small
-\begin{tabular}{lccc}\toprule
-Agent & val-300 & unseen-100 & agent s / episode\\\midrule
-Policy only (released) & 1.27 & -- & 51\\
-Baseline planner & 1.39 & 1.38 & 160\\
-Planner with recovery, released weights & 2.34 & 2.27 & 151\\
-+ goal-conditioned policy, temperature 0.1 & 3.58 & 3.61 & 142\\
-+ DAgger (\textbf{submitted}) & \textbf{3.65} & \textbf{3.63} & 143\\\bottomrule
+\begin{tabular}{lcccc}\toprule
+Agent & val-300 & unseen-100 & agent s / episode & compute ratio\\\midrule
+Policy only, published & 1.27 & -- & -- & --\\
+Baseline planner, published & 1.41 & -- & -- & --\\\midrule
+Policy only, our run & 1.27 & -- & 51 & 0.32\\
+Baseline planner, our run & 1.39 & 1.38 & 160 & 1.00\\
+Planner with recovery, released weights & 2.34 & 2.27 & 151 & 0.94\\
++ goal-conditioned policy, temperature 0.1 & 3.58 & 3.61 & 142 & 0.89\\
++ DAgger (\textbf{submitted}) & \textbf{3.65} & \textbf{3.63} & 143 & 0.89\\\bottomrule
 \end{tabular}
-\caption{Mean boxes stacked, averaged over three seeds. Per-seed numbers are in the appendix.}
+\caption{Mean boxes stacked on all 300 validation scenes, averaged over seeds 0, 2 and 3. The
+compute ratio is agent seconds per episode divided by that of the baseline planner on the same
+machine (four V100s, 32 workers); the limit is 3. The submitted agent uses 16 candidates,
+temperature 0.1, $\tau=0.25$, patience 16, the layout check and coherence 1.0. Per-seed numbers
+are in the appendix.}
 \label{tab:main}
 \end{table}
 
