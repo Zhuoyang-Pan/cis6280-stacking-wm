@@ -1,0 +1,6044 @@
+{
+ "code": null,
+ "kind": "plan",
+ "policy": "/mnt/kostas-graid/datasets/panzhy/cis6280/runs/l3-hind03/policy.pt",
+ "world_model": "/mnt/kostas-graid/datasets/panzhy/cis6280/runs/wm-loop2/final.pt",
+ "config": {
+  "candidates": 16,
+  "temp": 0.1,
+  "tau": 0.25,
+  "patience": 16,
+  "layout": true,
+  "coherence": 1.0
+ },
+ "split": "val",
+ "goals": "dataset/goals/scripted-val300-every80/goals.npz",
+ "sample_seed": 0,
+ "seeds": [
+  100035,
+  103240
+ ],
+ "task": {
+  "target_count": 4,
+  "horizon": 1795,
+  "terminate_on_ground": false
+ },
+ "summary": {
+  "episodes": 300,
+  "success": 0.18,
+  "reached": {
+   "placed>=1": 0.9933333333333333,
+   "placed>=2": 0.9666666666666667,
+   "placed>=3": 0.7466666666666667,
+   "placed>=4": 0.27666666666666667
+  },
+  "max_placed_hist": {
+   "0": 2,
+   "1": 8,
+   "2": 66,
+   "3": 141,
+   "4": 83
+  },
+  "grasped": 1.0,
+  "lifted": 0.9966666666666667,
+  "mean_steps_success": 1476.9259259259259,
+  "ground_fall_episodes": 0.05333333333333334,
+  "mean_max_placed": 2.9833333333333334
+ },
+ "wall_s": 3105.4,
+ "episodes": [
+  {
+   "scene_seed": 100035,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 253,
+   "ground_falls": 0,
+   "grasp_steps": 612,
+   "lifted_steps": 495,
+   "stage_steps": [
+    253,
+    603
+   ],
+   "agent_s": 75.2,
+   "seconds": 96.7
+  },
+  {
+   "scene_seed": 100038,
+   "success": true,
+   "steps": 1467,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 272,
+   "ground_falls": 0,
+   "grasp_steps": 865,
+   "lifted_steps": 708,
+   "stage_steps": [
+    272,
+    659,
+    1063,
+    1456
+   ],
+   "agent_s": 62.5,
+   "seconds": 83.1
+  },
+  {
+   "scene_seed": 100057,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 10,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 524,
+   "lifted_steps": 384,
+   "stage_steps": [
+    304,
+    684
+   ],
+   "agent_s": 205.4,
+   "seconds": 241.1
+  },
+  {
+   "scene_seed": 100060,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 316,
+   "ground_falls": 0,
+   "grasp_steps": 945,
+   "lifted_steps": 804,
+   "stage_steps": [
+    316,
+    643,
+    1008
+   ],
+   "agent_s": 80.2,
+   "seconds": 105.7
+  },
+  {
+   "scene_seed": 100069,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 245,
+   "ground_falls": 3,
+   "grasp_steps": 911,
+   "lifted_steps": 750,
+   "stage_steps": [
+    245,
+    582,
+    1460
+   ],
+   "agent_s": 287.5,
+   "seconds": 335.2
+  },
+  {
+   "scene_seed": 100072,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 309,
+   "ground_falls": 0,
+   "grasp_steps": 1104,
+   "lifted_steps": 917,
+   "stage_steps": [
+    309,
+    641,
+    1014
+   ],
+   "agent_s": 279.9,
+   "seconds": 330.8
+  },
+  {
+   "scene_seed": 100078,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 14,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 272,
+   "ground_falls": 0,
+   "grasp_steps": 492,
+   "lifted_steps": 393,
+   "stage_steps": [
+    272,
+    629
+   ],
+   "agent_s": 231.2,
+   "seconds": 270.1
+  },
+  {
+   "scene_seed": 100085,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 0,
+   "goal_index": 1,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": null,
+   "ground_falls": 0,
+   "grasp_steps": 26,
+   "lifted_steps": 1,
+   "stage_steps": [],
+   "agent_s": 209.3,
+   "seconds": 238.7
+  },
+  {
+   "scene_seed": 100087,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 303,
+   "ground_falls": 1,
+   "grasp_steps": 960,
+   "lifted_steps": 644,
+   "stage_steps": [
+    303,
+    569,
+    1042,
+    1429
+   ],
+   "agent_s": 140.9,
+   "seconds": 176.3
+  },
+  {
+   "scene_seed": 100098,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 306,
+   "ground_falls": 0,
+   "grasp_steps": 1031,
+   "lifted_steps": 662,
+   "stage_steps": [
+    306,
+    682,
+    1046,
+    1381
+   ],
+   "agent_s": 212.2,
+   "seconds": 253.7
+  },
+  {
+   "scene_seed": 100102,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 258,
+   "ground_falls": 0,
+   "grasp_steps": 1023,
+   "lifted_steps": 836,
+   "stage_steps": [
+    258,
+    599,
+    996
+   ],
+   "agent_s": 213.6,
+   "seconds": 258.9
+  },
+  {
+   "scene_seed": 100137,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 256,
+   "ground_falls": 0,
+   "grasp_steps": 726,
+   "lifted_steps": 566,
+   "stage_steps": [
+    256,
+    651,
+    1007
+   ],
+   "agent_s": 117.2,
+   "seconds": 146.7
+  },
+  {
+   "scene_seed": 100145,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 321,
+   "ground_falls": 0,
+   "grasp_steps": 899,
+   "lifted_steps": 738,
+   "stage_steps": [
+    321,
+    647,
+    1014
+   ],
+   "agent_s": 122.4,
+   "seconds": 153.1
+  },
+  {
+   "scene_seed": 100152,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 21,
+   "goals": 22,
+   "final_count": 2,
+   "first_placement_step": 282,
+   "ground_falls": 0,
+   "grasp_steps": 966,
+   "lifted_steps": 811,
+   "stage_steps": [
+    282,
+    658,
+    1083
+   ],
+   "agent_s": 111.6,
+   "seconds": 142.2
+  },
+  {
+   "scene_seed": 100164,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 287,
+   "ground_falls": 0,
+   "grasp_steps": 889,
+   "lifted_steps": 720,
+   "stage_steps": [
+    287,
+    692,
+    1150
+   ],
+   "agent_s": 279.8,
+   "seconds": 331.2
+  },
+  {
+   "scene_seed": 100166,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 314,
+   "ground_falls": 0,
+   "grasp_steps": 818,
+   "lifted_steps": 675,
+   "stage_steps": [
+    314,
+    637,
+    1668
+   ],
+   "agent_s": 267.4,
+   "seconds": 316.7
+  },
+  {
+   "scene_seed": 100169,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 912,
+   "lifted_steps": 634,
+   "stage_steps": [
+    317,
+    1143
+   ],
+   "agent_s": 261.7,
+   "seconds": 312.6
+  },
+  {
+   "scene_seed": 100175,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 3,
+   "first_placement_step": 258,
+   "ground_falls": 0,
+   "grasp_steps": 902,
+   "lifted_steps": 718,
+   "stage_steps": [
+    258,
+    648,
+    1014
+   ],
+   "agent_s": 262.6,
+   "seconds": 312.2
+  },
+  {
+   "scene_seed": 100183,
+   "success": true,
+   "steps": 1477,
+   "max_placed": 4,
+   "goal_index": 16,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 268,
+   "ground_falls": 0,
+   "grasp_steps": 848,
+   "lifted_steps": 707,
+   "stage_steps": [
+    268,
+    658,
+    1010,
+    1468
+   ],
+   "agent_s": 233.5,
+   "seconds": 276.4
+  },
+  {
+   "scene_seed": 100186,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 322,
+   "ground_falls": 0,
+   "grasp_steps": 988,
+   "lifted_steps": 762,
+   "stage_steps": [
+    322,
+    638,
+    1061
+   ],
+   "agent_s": 282.7,
+   "seconds": 333.9
+  },
+  {
+   "scene_seed": 100187,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 283,
+   "ground_falls": 0,
+   "grasp_steps": 968,
+   "lifted_steps": 727,
+   "stage_steps": [
+    283,
+    652,
+    1019
+   ],
+   "agent_s": 208.4,
+   "seconds": 251.0
+  },
+  {
+   "scene_seed": 100195,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 894,
+   "lifted_steps": 718,
+   "stage_steps": [
+    317,
+    631,
+    1000
+   ],
+   "agent_s": 275.8,
+   "seconds": 323.2
+  },
+  {
+   "scene_seed": 100219,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 710,
+   "lifted_steps": 563,
+   "stage_steps": [
+    319,
+    657,
+    1604
+   ],
+   "agent_s": 158.4,
+   "seconds": 192.9
+  },
+  {
+   "scene_seed": 100221,
+   "success": true,
+   "steps": 1636,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 332,
+   "ground_falls": 0,
+   "grasp_steps": 958,
+   "lifted_steps": 733,
+   "stage_steps": [
+    332,
+    850,
+    1220,
+    1627
+   ],
+   "agent_s": 161.1,
+   "seconds": 198.3
+  },
+  {
+   "scene_seed": 100223,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 299,
+   "ground_falls": 0,
+   "grasp_steps": 830,
+   "lifted_steps": 661,
+   "stage_steps": [
+    299,
+    627,
+    1688
+   ],
+   "agent_s": 285.9,
+   "seconds": 334.9
+  },
+  {
+   "scene_seed": 100236,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 15,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 247,
+   "ground_falls": 0,
+   "grasp_steps": 678,
+   "lifted_steps": 505,
+   "stage_steps": [
+    247,
+    624
+   ],
+   "agent_s": 241.7,
+   "seconds": 284.2
+  },
+  {
+   "scene_seed": 100246,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 300,
+   "ground_falls": 0,
+   "grasp_steps": 863,
+   "lifted_steps": 743,
+   "stage_steps": [
+    300,
+    634
+   ],
+   "agent_s": 288.9,
+   "seconds": 335.9
+  },
+  {
+   "scene_seed": 100258,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 1,
+   "goal_index": 10,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 212,
+   "ground_falls": 0,
+   "grasp_steps": 1136,
+   "lifted_steps": 1028,
+   "stage_steps": [
+    212
+   ],
+   "agent_s": 266.0,
+   "seconds": 310.1
+  },
+  {
+   "scene_seed": 100279,
+   "success": true,
+   "steps": 1527,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 864,
+   "lifted_steps": 709,
+   "stage_steps": [
+    303,
+    626,
+    984,
+    1516
+   ],
+   "agent_s": 119.8,
+   "seconds": 150.8
+  },
+  {
+   "scene_seed": 100287,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 300,
+   "ground_falls": 0,
+   "grasp_steps": 1036,
+   "lifted_steps": 852,
+   "stage_steps": [
+    300,
+    601,
+    1064
+   ],
+   "agent_s": 287.7,
+   "seconds": 336.2
+  },
+  {
+   "scene_seed": 100306,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 1030,
+   "lifted_steps": 855,
+   "stage_steps": [
+    298,
+    670,
+    1021
+   ],
+   "agent_s": 259.6,
+   "seconds": 306.1
+  },
+  {
+   "scene_seed": 100343,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 853,
+   "lifted_steps": 668,
+   "stage_steps": [
+    304,
+    970
+   ],
+   "agent_s": 282.9,
+   "seconds": 330.3
+  },
+  {
+   "scene_seed": 100349,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 312,
+   "ground_falls": 0,
+   "grasp_steps": 782,
+   "lifted_steps": 651,
+   "stage_steps": [
+    312,
+    642
+   ],
+   "agent_s": 118.0,
+   "seconds": 145.6
+  },
+  {
+   "scene_seed": 100353,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 791,
+   "lifted_steps": 639,
+   "stage_steps": [
+    317,
+    640,
+    1570
+   ],
+   "agent_s": 154.1,
+   "seconds": 187.8
+  },
+  {
+   "scene_seed": 100379,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 14,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 266,
+   "ground_falls": 0,
+   "grasp_steps": 557,
+   "lifted_steps": 403,
+   "stage_steps": [
+    266,
+    617
+   ],
+   "agent_s": 221.9,
+   "seconds": 260.9
+  },
+  {
+   "scene_seed": 100395,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 282,
+   "ground_falls": 0,
+   "grasp_steps": 790,
+   "lifted_steps": 648,
+   "stage_steps": [
+    282,
+    614,
+    1069
+   ],
+   "agent_s": 270.9,
+   "seconds": 319.9
+  },
+  {
+   "scene_seed": 100413,
+   "success": true,
+   "steps": 1501,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 293,
+   "ground_falls": 0,
+   "grasp_steps": 891,
+   "lifted_steps": 695,
+   "stage_steps": [
+    293,
+    667,
+    1095,
+    1492
+   ],
+   "agent_s": 227.5,
+   "seconds": 271.7
+  },
+  {
+   "scene_seed": 100415,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 282,
+   "ground_falls": 0,
+   "grasp_steps": 909,
+   "lifted_steps": 767,
+   "stage_steps": [
+    282,
+    1108,
+    1111,
+    1623
+   ],
+   "agent_s": 275.3,
+   "seconds": 320.3
+  },
+  {
+   "scene_seed": 100434,
+   "success": true,
+   "steps": 1491,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 322,
+   "ground_falls": 0,
+   "grasp_steps": 869,
+   "lifted_steps": 702,
+   "stage_steps": [
+    322,
+    651,
+    1072,
+    1482
+   ],
+   "agent_s": 235.9,
+   "seconds": 276.1
+  },
+  {
+   "scene_seed": 100436,
+   "success": true,
+   "steps": 1462,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 306,
+   "ground_falls": 0,
+   "grasp_steps": 869,
+   "lifted_steps": 693,
+   "stage_steps": [
+    306,
+    626,
+    983,
+    1453
+   ],
+   "agent_s": 234.1,
+   "seconds": 274.3
+  },
+  {
+   "scene_seed": 100443,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 865,
+   "lifted_steps": 672,
+   "stage_steps": [
+    303,
+    674,
+    1037
+   ],
+   "agent_s": 278.8,
+   "seconds": 326.8
+  },
+  {
+   "scene_seed": 100448,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 261,
+   "ground_falls": 0,
+   "grasp_steps": 806,
+   "lifted_steps": 634,
+   "stage_steps": [
+    261,
+    637,
+    1647
+   ],
+   "agent_s": 289.9,
+   "seconds": 336.2
+  },
+  {
+   "scene_seed": 100449,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 318,
+   "ground_falls": 0,
+   "grasp_steps": 852,
+   "lifted_steps": 626,
+   "stage_steps": [
+    318,
+    1221,
+    1619
+   ],
+   "agent_s": 286.8,
+   "seconds": 335.1
+  },
+  {
+   "scene_seed": 100450,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 15,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 514,
+   "lifted_steps": 407,
+   "stage_steps": [
+    317,
+    641
+   ],
+   "agent_s": 283.3,
+   "seconds": 329.8
+  },
+  {
+   "scene_seed": 100463,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 263,
+   "ground_falls": 0,
+   "grasp_steps": 1098,
+   "lifted_steps": 887,
+   "stage_steps": [
+    263,
+    582,
+    991
+   ],
+   "agent_s": 289.9,
+   "seconds": 341.3
+  },
+  {
+   "scene_seed": 100480,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 282,
+   "ground_falls": 0,
+   "grasp_steps": 989,
+   "lifted_steps": 756,
+   "stage_steps": [
+    282,
+    680,
+    1020
+   ],
+   "agent_s": 285.3,
+   "seconds": 332.1
+  },
+  {
+   "scene_seed": 100492,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 12,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 322,
+   "ground_falls": 0,
+   "grasp_steps": 596,
+   "lifted_steps": 408,
+   "stage_steps": [
+    322,
+    659
+   ],
+   "agent_s": 284.1,
+   "seconds": 329.8
+  },
+  {
+   "scene_seed": 100501,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 247,
+   "ground_falls": 0,
+   "grasp_steps": 707,
+   "lifted_steps": 574,
+   "stage_steps": [
+    247,
+    642
+   ],
+   "agent_s": 290.0,
+   "seconds": 333.6
+  },
+  {
+   "scene_seed": 100509,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 324,
+   "ground_falls": 0,
+   "grasp_steps": 961,
+   "lifted_steps": 745,
+   "stage_steps": [
+    324,
+    658,
+    1078
+   ],
+   "agent_s": 278.7,
+   "seconds": 325.4
+  },
+  {
+   "scene_seed": 100510,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 300,
+   "ground_falls": 0,
+   "grasp_steps": 757,
+   "lifted_steps": 604,
+   "stage_steps": [
+    300,
+    626
+   ],
+   "agent_s": 286.2,
+   "seconds": 329.4
+  },
+  {
+   "scene_seed": 100514,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 255,
+   "ground_falls": 2,
+   "grasp_steps": 973,
+   "lifted_steps": 699,
+   "stage_steps": [
+    255,
+    577,
+    1006
+   ],
+   "agent_s": 278.6,
+   "seconds": 328.1
+  },
+  {
+   "scene_seed": 100518,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 973,
+   "lifted_steps": 742,
+   "stage_steps": [
+    304,
+    678,
+    1032
+   ],
+   "agent_s": 285.4,
+   "seconds": 336.5
+  },
+  {
+   "scene_seed": 100549,
+   "success": true,
+   "steps": 1430,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 255,
+   "ground_falls": 0,
+   "grasp_steps": 839,
+   "lifted_steps": 686,
+   "stage_steps": [
+    255,
+    632,
+    981,
+    1421
+   ],
+   "agent_s": 232.1,
+   "seconds": 267.7
+  },
+  {
+   "scene_seed": 100558,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 283,
+   "ground_falls": 0,
+   "grasp_steps": 760,
+   "lifted_steps": 624,
+   "stage_steps": [
+    283,
+    655
+   ],
+   "agent_s": 280.3,
+   "seconds": 328.9
+  },
+  {
+   "scene_seed": 100567,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 315,
+   "ground_falls": 0,
+   "grasp_steps": 998,
+   "lifted_steps": 823,
+   "stage_steps": [
+    315,
+    639,
+    1047
+   ],
+   "agent_s": 285.3,
+   "seconds": 333.8
+  },
+  {
+   "scene_seed": 100582,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 902,
+   "lifted_steps": 743,
+   "stage_steps": [
+    319,
+    647,
+    1000
+   ],
+   "agent_s": 282.1,
+   "seconds": 332.2
+  },
+  {
+   "scene_seed": 100586,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 260,
+   "ground_falls": 0,
+   "grasp_steps": 970,
+   "lifted_steps": 777,
+   "stage_steps": [
+    260,
+    629,
+    1044
+   ],
+   "agent_s": 282.4,
+   "seconds": 333.9
+  },
+  {
+   "scene_seed": 100593,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 277,
+   "ground_falls": 0,
+   "grasp_steps": 878,
+   "lifted_steps": 738,
+   "stage_steps": [
+    277,
+    618
+   ],
+   "agent_s": 288.3,
+   "seconds": 335.4
+  },
+  {
+   "scene_seed": 100606,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 294,
+   "ground_falls": 0,
+   "grasp_steps": 1044,
+   "lifted_steps": 805,
+   "stage_steps": [
+    294,
+    629,
+    1044
+   ],
+   "agent_s": 281.7,
+   "seconds": 333.3
+  },
+  {
+   "scene_seed": 100609,
+   "success": true,
+   "steps": 1453,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 306,
+   "ground_falls": 0,
+   "grasp_steps": 860,
+   "lifted_steps": 687,
+   "stage_steps": [
+    306,
+    669,
+    1038,
+    1444
+   ],
+   "agent_s": 233.2,
+   "seconds": 273.2
+  },
+  {
+   "scene_seed": 100613,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 256,
+   "ground_falls": 0,
+   "grasp_steps": 651,
+   "lifted_steps": 521,
+   "stage_steps": [
+    256,
+    637
+   ],
+   "agent_s": 287.7,
+   "seconds": 334.2
+  },
+  {
+   "scene_seed": 100620,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 283,
+   "ground_falls": 0,
+   "grasp_steps": 979,
+   "lifted_steps": 815,
+   "stage_steps": [
+    283,
+    607,
+    1076
+   ],
+   "agent_s": 279.5,
+   "seconds": 331.7
+  },
+  {
+   "scene_seed": 100631,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 283,
+   "ground_falls": 0,
+   "grasp_steps": 1097,
+   "lifted_steps": 845,
+   "stage_steps": [
+    283,
+    658,
+    1007
+   ],
+   "agent_s": 288.9,
+   "seconds": 337.9
+  },
+  {
+   "scene_seed": 100636,
+   "success": true,
+   "steps": 1557,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 315,
+   "ground_falls": 0,
+   "grasp_steps": 907,
+   "lifted_steps": 708,
+   "stage_steps": [
+    315,
+    642,
+    1019,
+    1548
+   ],
+   "agent_s": 245.2,
+   "seconds": 287.9
+  },
+  {
+   "scene_seed": 100670,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 1,
+   "goal_index": 16,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 513,
+   "lifted_steps": 322,
+   "stage_steps": [
+    317
+   ],
+   "agent_s": 280.1,
+   "seconds": 329.3
+  },
+  {
+   "scene_seed": 100684,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 1023,
+   "lifted_steps": 719,
+   "stage_steps": [
+    319,
+    713,
+    1073,
+    1493
+   ],
+   "agent_s": 289.1,
+   "seconds": 336.2
+  },
+  {
+   "scene_seed": 100728,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 16,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 711,
+   "lifted_steps": 557,
+   "stage_steps": [
+    320,
+    635
+   ],
+   "agent_s": 283.9,
+   "seconds": 331.6
+  },
+  {
+   "scene_seed": 100730,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 257,
+   "ground_falls": 0,
+   "grasp_steps": 688,
+   "lifted_steps": 577,
+   "stage_steps": [
+    257,
+    624
+   ],
+   "agent_s": 288.9,
+   "seconds": 335.9
+  },
+  {
+   "scene_seed": 100743,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 920,
+   "lifted_steps": 730,
+   "stage_steps": [
+    298,
+    632,
+    934
+   ],
+   "agent_s": 280.4,
+   "seconds": 333.4
+  },
+  {
+   "scene_seed": 100747,
+   "success": true,
+   "steps": 1452,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 252,
+   "ground_falls": 0,
+   "grasp_steps": 863,
+   "lifted_steps": 712,
+   "stage_steps": [
+    252,
+    585,
+    985,
+    1443
+   ],
+   "agent_s": 228.1,
+   "seconds": 268.2
+  },
+  {
+   "scene_seed": 100749,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 305,
+   "ground_falls": 1,
+   "grasp_steps": 962,
+   "lifted_steps": 737,
+   "stage_steps": [
+    305,
+    622,
+    980
+   ],
+   "agent_s": 287.7,
+   "seconds": 338.1
+  },
+  {
+   "scene_seed": 100757,
+   "success": true,
+   "steps": 1465,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 261,
+   "ground_falls": 0,
+   "grasp_steps": 863,
+   "lifted_steps": 693,
+   "stage_steps": [
+    261,
+    587,
+    1000,
+    1456
+   ],
+   "agent_s": 227.7,
+   "seconds": 271.2
+  },
+  {
+   "scene_seed": 100764,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 285,
+   "ground_falls": 0,
+   "grasp_steps": 632,
+   "lifted_steps": 495,
+   "stage_steps": [
+    285,
+    653
+   ],
+   "agent_s": 285.7,
+   "seconds": 332.6
+  },
+  {
+   "scene_seed": 100768,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 14,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 251,
+   "ground_falls": 0,
+   "grasp_steps": 786,
+   "lifted_steps": 518,
+   "stage_steps": [
+    251,
+    575
+   ],
+   "agent_s": 288.4,
+   "seconds": 332.5
+  },
+  {
+   "scene_seed": 100795,
+   "success": true,
+   "steps": 1468,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 262,
+   "ground_falls": 0,
+   "grasp_steps": 872,
+   "lifted_steps": 711,
+   "stage_steps": [
+    262,
+    593,
+    1000,
+    1459
+   ],
+   "agent_s": 235.1,
+   "seconds": 275.8
+  },
+  {
+   "scene_seed": 100804,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 283,
+   "ground_falls": 0,
+   "grasp_steps": 944,
+   "lifted_steps": 745,
+   "stage_steps": [
+    283,
+    666,
+    1072
+   ],
+   "agent_s": 282.6,
+   "seconds": 333.7
+  },
+  {
+   "scene_seed": 100851,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 249,
+   "ground_falls": 0,
+   "grasp_steps": 769,
+   "lifted_steps": 623,
+   "stage_steps": [
+    249,
+    619,
+    1001
+   ],
+   "agent_s": 283.8,
+   "seconds": 330.8
+  },
+  {
+   "scene_seed": 100857,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 808,
+   "lifted_steps": 611,
+   "stage_steps": [
+    317,
+    1151,
+    1566
+   ],
+   "agent_s": 290.5,
+   "seconds": 337.2
+  },
+  {
+   "scene_seed": 100861,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 1,
+   "goal_index": 11,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 311,
+   "ground_falls": 0,
+   "grasp_steps": 502,
+   "lifted_steps": 304,
+   "stage_steps": [
+    311
+   ],
+   "agent_s": 284.5,
+   "seconds": 329.5
+  },
+  {
+   "scene_seed": 100883,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 254,
+   "ground_falls": 0,
+   "grasp_steps": 854,
+   "lifted_steps": 701,
+   "stage_steps": [
+    254,
+    567,
+    983,
+    1453
+   ],
+   "agent_s": 288.9,
+   "seconds": 335.3
+  },
+  {
+   "scene_seed": 100895,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 305,
+   "ground_falls": 0,
+   "grasp_steps": 783,
+   "lifted_steps": 616,
+   "stage_steps": [
+    305,
+    630,
+    1672
+   ],
+   "agent_s": 278.3,
+   "seconds": 326.1
+  },
+  {
+   "scene_seed": 100902,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 321,
+   "ground_falls": 0,
+   "grasp_steps": 892,
+   "lifted_steps": 715,
+   "stage_steps": [
+    321,
+    689,
+    1082,
+    1509
+   ],
+   "agent_s": 288.9,
+   "seconds": 333.8
+  },
+  {
+   "scene_seed": 100917,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 1,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 253,
+   "ground_falls": 0,
+   "grasp_steps": 574,
+   "lifted_steps": 403,
+   "stage_steps": [
+    253,
+    637
+   ],
+   "agent_s": 280.4,
+   "seconds": 326.0
+  },
+  {
+   "scene_seed": 100937,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 281,
+   "ground_falls": 0,
+   "grasp_steps": 868,
+   "lifted_steps": 716,
+   "stage_steps": [
+    281,
+    664,
+    1020,
+    1543
+   ],
+   "agent_s": 290.8,
+   "seconds": 334.8
+  },
+  {
+   "scene_seed": 100947,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 272,
+   "ground_falls": 0,
+   "grasp_steps": 894,
+   "lifted_steps": 707,
+   "stage_steps": [
+    272,
+    677,
+    1071
+   ],
+   "agent_s": 285.4,
+   "seconds": 335.6
+  },
+  {
+   "scene_seed": 100955,
+   "success": true,
+   "steps": 1466,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 889,
+   "lifted_steps": 698,
+   "stage_steps": [
+    303,
+    635,
+    980,
+    1452
+   ],
+   "agent_s": 235.9,
+   "seconds": 277.2
+  },
+  {
+   "scene_seed": 100960,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 280,
+   "ground_falls": 0,
+   "grasp_steps": 975,
+   "lifted_steps": 695,
+   "stage_steps": [
+    280,
+    612,
+    1073,
+    1501
+   ],
+   "agent_s": 278.9,
+   "seconds": 329.5
+  },
+  {
+   "scene_seed": 100967,
+   "success": true,
+   "steps": 1532,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 250,
+   "ground_falls": 0,
+   "grasp_steps": 851,
+   "lifted_steps": 701,
+   "stage_steps": [
+    250,
+    625,
+    1066,
+    1523
+   ],
+   "agent_s": 245.7,
+   "seconds": 288.5
+  },
+  {
+   "scene_seed": 100968,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 294,
+   "ground_falls": 0,
+   "grasp_steps": 994,
+   "lifted_steps": 818,
+   "stage_steps": [
+    294,
+    678,
+    1042
+   ],
+   "agent_s": 282.6,
+   "seconds": 334.0
+  },
+  {
+   "scene_seed": 100971,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 10,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 286,
+   "ground_falls": 0,
+   "grasp_steps": 537,
+   "lifted_steps": 333,
+   "stage_steps": [
+    286,
+    657
+   ],
+   "agent_s": 283.1,
+   "seconds": 330.5
+  },
+  {
+   "scene_seed": 100973,
+   "success": true,
+   "steps": 1461,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 250,
+   "ground_falls": 0,
+   "grasp_steps": 883,
+   "lifted_steps": 689,
+   "stage_steps": [
+    250,
+    575,
+    982,
+    1452
+   ],
+   "agent_s": 230.6,
+   "seconds": 270.7
+  },
+  {
+   "scene_seed": 100974,
+   "success": true,
+   "steps": 1445,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 297,
+   "ground_falls": 0,
+   "grasp_steps": 849,
+   "lifted_steps": 699,
+   "stage_steps": [
+    297,
+    619,
+    984,
+    1436
+   ],
+   "agent_s": 232.8,
+   "seconds": 273.0
+  },
+  {
+   "scene_seed": 100976,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 249,
+   "ground_falls": 0,
+   "grasp_steps": 982,
+   "lifted_steps": 619,
+   "stage_steps": [
+    249,
+    581,
+    987
+   ],
+   "agent_s": 276.8,
+   "seconds": 327.3
+  },
+  {
+   "scene_seed": 101015,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 765,
+   "lifted_steps": 591,
+   "stage_steps": [
+    319,
+    643,
+    1632
+   ],
+   "agent_s": 281.7,
+   "seconds": 330.5
+  },
+  {
+   "scene_seed": 101025,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 251,
+   "ground_falls": 0,
+   "grasp_steps": 889,
+   "lifted_steps": 738,
+   "stage_steps": [
+    251,
+    609
+   ],
+   "agent_s": 278.5,
+   "seconds": 328.3
+  },
+  {
+   "scene_seed": 101059,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 281,
+   "ground_falls": 0,
+   "grasp_steps": 763,
+   "lifted_steps": 626,
+   "stage_steps": [
+    281,
+    1617
+   ],
+   "agent_s": 288.3,
+   "seconds": 334.1
+  },
+  {
+   "scene_seed": 101061,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 259,
+   "ground_falls": 1,
+   "grasp_steps": 1028,
+   "lifted_steps": 795,
+   "stage_steps": [
+    259,
+    638,
+    1003
+   ],
+   "agent_s": 279.2,
+   "seconds": 332.1
+  },
+  {
+   "scene_seed": 101064,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 921,
+   "lifted_steps": 732,
+   "stage_steps": [
+    320,
+    645,
+    999
+   ],
+   "agent_s": 290.2,
+   "seconds": 337.8
+  },
+  {
+   "scene_seed": 101070,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 3,
+   "first_placement_step": 302,
+   "ground_falls": 0,
+   "grasp_steps": 793,
+   "lifted_steps": 645,
+   "stage_steps": [
+    302,
+    627,
+    1664
+   ],
+   "agent_s": 281.4,
+   "seconds": 330.6
+  },
+  {
+   "scene_seed": 101075,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 254,
+   "ground_falls": 2,
+   "grasp_steps": 945,
+   "lifted_steps": 700,
+   "stage_steps": [
+    254,
+    623,
+    987,
+    1437
+   ],
+   "agent_s": 284.1,
+   "seconds": 335.8
+  },
+  {
+   "scene_seed": 101086,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 21,
+   "goals": 22,
+   "final_count": 1,
+   "first_placement_step": 323,
+   "ground_falls": 0,
+   "grasp_steps": 517,
+   "lifted_steps": 425,
+   "stage_steps": [
+    323,
+    642
+   ],
+   "agent_s": 287.0,
+   "seconds": 332.1
+  },
+  {
+   "scene_seed": 101096,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 258,
+   "ground_falls": 0,
+   "grasp_steps": 930,
+   "lifted_steps": 694,
+   "stage_steps": [
+    258,
+    579,
+    978,
+    1452
+   ],
+   "agent_s": 290.8,
+   "seconds": 339.4
+  },
+  {
+   "scene_seed": 101109,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 257,
+   "ground_falls": 0,
+   "grasp_steps": 737,
+   "lifted_steps": 601,
+   "stage_steps": [
+    257,
+    582,
+    1007
+   ],
+   "agent_s": 289.8,
+   "seconds": 337.3
+  },
+  {
+   "scene_seed": 101123,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 306,
+   "ground_falls": 0,
+   "grasp_steps": 704,
+   "lifted_steps": 563,
+   "stage_steps": [
+    306,
+    631
+   ],
+   "agent_s": 281.0,
+   "seconds": 330.2
+  },
+  {
+   "scene_seed": 101128,
+   "success": true,
+   "steps": 1462,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 299,
+   "ground_falls": 0,
+   "grasp_steps": 873,
+   "lifted_steps": 690,
+   "stage_steps": [
+    299,
+    626,
+    990,
+    1434
+   ],
+   "agent_s": 236.5,
+   "seconds": 276.2
+  },
+  {
+   "scene_seed": 101136,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 318,
+   "ground_falls": 1,
+   "grasp_steps": 917,
+   "lifted_steps": 670,
+   "stage_steps": [
+    318,
+    1213,
+    1620
+   ],
+   "agent_s": 285.9,
+   "seconds": 334.6
+  },
+  {
+   "scene_seed": 101137,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 276,
+   "ground_falls": 0,
+   "grasp_steps": 727,
+   "lifted_steps": 555,
+   "stage_steps": [
+    276,
+    656
+   ],
+   "agent_s": 288.6,
+   "seconds": 333.6
+  },
+  {
+   "scene_seed": 101156,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 1,
+   "goal_index": 11,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 316,
+   "ground_falls": 0,
+   "grasp_steps": 500,
+   "lifted_steps": 309,
+   "stage_steps": [
+    316
+   ],
+   "agent_s": 284.3,
+   "seconds": 328.2
+  },
+  {
+   "scene_seed": 101177,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 945,
+   "lifted_steps": 701,
+   "stage_steps": [
+    320,
+    694,
+    1053,
+    1455
+   ],
+   "agent_s": 286.4,
+   "seconds": 331.9
+  },
+  {
+   "scene_seed": 101180,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 244,
+   "ground_falls": 0,
+   "grasp_steps": 1044,
+   "lifted_steps": 895,
+   "stage_steps": [
+    244,
+    652,
+    1007
+   ],
+   "agent_s": 285.0,
+   "seconds": 336.1
+  },
+  {
+   "scene_seed": 101197,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 21,
+   "goals": 22,
+   "final_count": 0,
+   "first_placement_step": 309,
+   "ground_falls": 0,
+   "grasp_steps": 702,
+   "lifted_steps": 554,
+   "stage_steps": [
+    309,
+    631
+   ],
+   "agent_s": 290.9,
+   "seconds": 338.5
+  },
+  {
+   "scene_seed": 101206,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 249,
+   "ground_falls": 0,
+   "grasp_steps": 738,
+   "lifted_steps": 578,
+   "stage_steps": [
+    249,
+    1642
+   ],
+   "agent_s": 281.3,
+   "seconds": 328.2
+  },
+  {
+   "scene_seed": 101223,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 901,
+   "lifted_steps": 737,
+   "stage_steps": [
+    320,
+    635,
+    1046
+   ],
+   "agent_s": 290.3,
+   "seconds": 336.9
+  },
+  {
+   "scene_seed": 101235,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 324,
+   "ground_falls": 0,
+   "grasp_steps": 855,
+   "lifted_steps": 722,
+   "stage_steps": [
+    324,
+    1068
+   ],
+   "agent_s": 287.1,
+   "seconds": 333.0
+  },
+  {
+   "scene_seed": 101241,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 316,
+   "ground_falls": 0,
+   "grasp_steps": 801,
+   "lifted_steps": 652,
+   "stage_steps": [
+    316,
+    680,
+    1506
+   ],
+   "agent_s": 282.5,
+   "seconds": 328.5
+  },
+  {
+   "scene_seed": 101244,
+   "success": true,
+   "steps": 1452,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 248,
+   "ground_falls": 0,
+   "grasp_steps": 863,
+   "lifted_steps": 686,
+   "stage_steps": [
+    248,
+    571,
+    980,
+    1443
+   ],
+   "agent_s": 233.5,
+   "seconds": 273.1
+  },
+  {
+   "scene_seed": 101260,
+   "success": true,
+   "steps": 1452,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 268,
+   "ground_falls": 0,
+   "grasp_steps": 865,
+   "lifted_steps": 707,
+   "stage_steps": [
+    268,
+    626,
+    989,
+    1443
+   ],
+   "agent_s": 235.8,
+   "seconds": 274.9
+  },
+  {
+   "scene_seed": 101275,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 254,
+   "ground_falls": 0,
+   "grasp_steps": 873,
+   "lifted_steps": 734,
+   "stage_steps": [
+    254,
+    630,
+    996
+   ],
+   "agent_s": 283.0,
+   "seconds": 328.4
+  },
+  {
+   "scene_seed": 101282,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 15,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 310,
+   "ground_falls": 0,
+   "grasp_steps": 614,
+   "lifted_steps": 398,
+   "stage_steps": [
+    310,
+    642
+   ],
+   "agent_s": 285.2,
+   "seconds": 331.5
+  },
+  {
+   "scene_seed": 101299,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 285,
+   "ground_falls": 1,
+   "grasp_steps": 846,
+   "lifted_steps": 588,
+   "stage_steps": [
+    285,
+    658,
+    1480
+   ],
+   "agent_s": 289.5,
+   "seconds": 335.3
+  },
+  {
+   "scene_seed": 101310,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 15,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 314,
+   "ground_falls": 0,
+   "grasp_steps": 549,
+   "lifted_steps": 420,
+   "stage_steps": [
+    314,
+    631
+   ],
+   "agent_s": 285.5,
+   "seconds": 332.6
+  },
+  {
+   "scene_seed": 101316,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 1,
+   "goal_index": 2,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 609,
+   "ground_falls": 0,
+   "grasp_steps": 294,
+   "lifted_steps": 232,
+   "stage_steps": [
+    609
+   ],
+   "agent_s": 280.3,
+   "seconds": 326.7
+  },
+  {
+   "scene_seed": 101361,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 286,
+   "ground_falls": 0,
+   "grasp_steps": 604,
+   "lifted_steps": 462,
+   "stage_steps": [
+    286,
+    665
+   ],
+   "agent_s": 280.8,
+   "seconds": 331.9
+  },
+  {
+   "scene_seed": 101362,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 299,
+   "ground_falls": 0,
+   "grasp_steps": 1019,
+   "lifted_steps": 803,
+   "stage_steps": [
+    299,
+    630,
+    1067
+   ],
+   "agent_s": 283.2,
+   "seconds": 335.9
+  },
+  {
+   "scene_seed": 101364,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 249,
+   "ground_falls": 0,
+   "grasp_steps": 983,
+   "lifted_steps": 783,
+   "stage_steps": [
+    249,
+    633,
+    1150
+   ],
+   "agent_s": 281.0,
+   "seconds": 327.9
+  },
+  {
+   "scene_seed": 101401,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 247,
+   "ground_falls": 0,
+   "grasp_steps": 727,
+   "lifted_steps": 611,
+   "stage_steps": [
+    247,
+    616
+   ],
+   "agent_s": 281.2,
+   "seconds": 332.9
+  },
+  {
+   "scene_seed": 101410,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 248,
+   "ground_falls": 0,
+   "grasp_steps": 760,
+   "lifted_steps": 561,
+   "stage_steps": [
+    248,
+    560,
+    984
+   ],
+   "agent_s": 280.3,
+   "seconds": 329.9
+  },
+  {
+   "scene_seed": 101414,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 612,
+   "lifted_steps": 456,
+   "stage_steps": [
+    298,
+    619
+   ],
+   "agent_s": 287.6,
+   "seconds": 333.6
+  },
+  {
+   "scene_seed": 101421,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 276,
+   "ground_falls": 0,
+   "grasp_steps": 862,
+   "lifted_steps": 705,
+   "stage_steps": [
+    276,
+    659,
+    1066,
+    1470
+   ],
+   "agent_s": 280.0,
+   "seconds": 331.7
+  },
+  {
+   "scene_seed": 101435,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 781,
+   "lifted_steps": 601,
+   "stage_steps": [
+    304,
+    625
+   ],
+   "agent_s": 288.0,
+   "seconds": 336.1
+  },
+  {
+   "scene_seed": 101453,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 962,
+   "lifted_steps": 761,
+   "stage_steps": [
+    319,
+    689,
+    1077
+   ],
+   "agent_s": 280.4,
+   "seconds": 332.6
+  },
+  {
+   "scene_seed": 101463,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 0,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 952,
+   "lifted_steps": 774,
+   "stage_steps": [
+    304,
+    672,
+    1057
+   ],
+   "agent_s": 290.4,
+   "seconds": 336.9
+  },
+  {
+   "scene_seed": 101483,
+   "success": true,
+   "steps": 1459,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 840,
+   "lifted_steps": 701,
+   "stage_steps": [
+    320,
+    642,
+    1054,
+    1439
+   ],
+   "agent_s": 233.9,
+   "seconds": 272.2
+  },
+  {
+   "scene_seed": 101489,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 321,
+   "ground_falls": 0,
+   "grasp_steps": 885,
+   "lifted_steps": 707,
+   "stage_steps": [
+    321,
+    649,
+    1076,
+    1466
+   ],
+   "agent_s": 284.1,
+   "seconds": 334.5
+  },
+  {
+   "scene_seed": 101492,
+   "success": true,
+   "steps": 1486,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 330,
+   "ground_falls": 0,
+   "grasp_steps": 881,
+   "lifted_steps": 722,
+   "stage_steps": [
+    330,
+    640,
+    1062,
+    1477
+   ],
+   "agent_s": 233.2,
+   "seconds": 277.0
+  },
+  {
+   "scene_seed": 101503,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 282,
+   "ground_falls": 1,
+   "grasp_steps": 1046,
+   "lifted_steps": 900,
+   "stage_steps": [
+    282,
+    669,
+    1013
+   ],
+   "agent_s": 289.6,
+   "seconds": 338.7
+  },
+  {
+   "scene_seed": 101523,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 249,
+   "ground_falls": 0,
+   "grasp_steps": 756,
+   "lifted_steps": 580,
+   "stage_steps": [
+    249,
+    624,
+    1039
+   ],
+   "agent_s": 290.5,
+   "seconds": 333.5
+  },
+  {
+   "scene_seed": 101531,
+   "success": true,
+   "steps": 1453,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 328,
+   "ground_falls": 0,
+   "grasp_steps": 843,
+   "lifted_steps": 697,
+   "stage_steps": [
+    328,
+    644,
+    1049,
+    1444
+   ],
+   "agent_s": 233.1,
+   "seconds": 274.5
+  },
+  {
+   "scene_seed": 101532,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 3,
+   "first_placement_step": 249,
+   "ground_falls": 0,
+   "grasp_steps": 744,
+   "lifted_steps": 595,
+   "stage_steps": [
+    249,
+    567,
+    1747
+   ],
+   "agent_s": 289.0,
+   "seconds": 334.5
+  },
+  {
+   "scene_seed": 101535,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 294,
+   "ground_falls": 0,
+   "grasp_steps": 992,
+   "lifted_steps": 778,
+   "stage_steps": [
+    294,
+    634
+   ],
+   "agent_s": 283.2,
+   "seconds": 332.2
+  },
+  {
+   "scene_seed": 101548,
+   "success": true,
+   "steps": 1477,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 254,
+   "ground_falls": 0,
+   "grasp_steps": 891,
+   "lifted_steps": 681,
+   "stage_steps": [
+    254,
+    627,
+    989,
+    1468
+   ],
+   "agent_s": 238.1,
+   "seconds": 277.8
+  },
+  {
+   "scene_seed": 101555,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 301,
+   "ground_falls": 0,
+   "grasp_steps": 1033,
+   "lifted_steps": 826,
+   "stage_steps": [
+    301,
+    636,
+    1064
+   ],
+   "agent_s": 290.6,
+   "seconds": 340.3
+  },
+  {
+   "scene_seed": 101564,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 299,
+   "ground_falls": 0,
+   "grasp_steps": 1094,
+   "lifted_steps": 722,
+   "stage_steps": [
+    299,
+    674,
+    1044,
+    1457
+   ],
+   "agent_s": 284.3,
+   "seconds": 332.5
+  },
+  {
+   "scene_seed": 101568,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 257,
+   "ground_falls": 0,
+   "grasp_steps": 825,
+   "lifted_steps": 677,
+   "stage_steps": [
+    257,
+    632,
+    1653
+   ],
+   "agent_s": 284.6,
+   "seconds": 334.6
+  },
+  {
+   "scene_seed": 101573,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 307,
+   "ground_falls": 0,
+   "grasp_steps": 688,
+   "lifted_steps": 550,
+   "stage_steps": [
+    307,
+    625
+   ],
+   "agent_s": 280.3,
+   "seconds": 326.6
+  },
+  {
+   "scene_seed": 101574,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 21,
+   "goals": 22,
+   "final_count": 1,
+   "first_placement_step": 286,
+   "ground_falls": 0,
+   "grasp_steps": 749,
+   "lifted_steps": 608,
+   "stage_steps": [
+    286,
+    664,
+    1005
+   ],
+   "agent_s": 290.3,
+   "seconds": 334.6
+  },
+  {
+   "scene_seed": 101585,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 257,
+   "ground_falls": 1,
+   "grasp_steps": 885,
+   "lifted_steps": 693,
+   "stage_steps": [
+    257,
+    638,
+    1010,
+    1440
+   ],
+   "agent_s": 291.2,
+   "seconds": 337.0
+  },
+  {
+   "scene_seed": 101593,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 10,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 545,
+   "lifted_steps": 335,
+   "stage_steps": [
+    298,
+    629
+   ],
+   "agent_s": 289.0,
+   "seconds": 328.9
+  },
+  {
+   "scene_seed": 101606,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 280,
+   "ground_falls": 0,
+   "grasp_steps": 931,
+   "lifted_steps": 743,
+   "stage_steps": [
+    280,
+    609,
+    1011
+   ],
+   "agent_s": 281.4,
+   "seconds": 329.5
+  },
+  {
+   "scene_seed": 101634,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 276,
+   "ground_falls": 0,
+   "grasp_steps": 979,
+   "lifted_steps": 831,
+   "stage_steps": [
+    276,
+    602,
+    1080
+   ],
+   "agent_s": 284.4,
+   "seconds": 332.5
+  },
+  {
+   "scene_seed": 101647,
+   "success": true,
+   "steps": 1562,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 318,
+   "ground_falls": 0,
+   "grasp_steps": 886,
+   "lifted_steps": 708,
+   "stage_steps": [
+    318,
+    641,
+    1061,
+    1553
+   ],
+   "agent_s": 248.6,
+   "seconds": 292.9
+  },
+  {
+   "scene_seed": 101663,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 255,
+   "ground_falls": 0,
+   "grasp_steps": 796,
+   "lifted_steps": 654,
+   "stage_steps": [
+    255,
+    632,
+    1668
+   ],
+   "agent_s": 288.5,
+   "seconds": 335.4
+  },
+  {
+   "scene_seed": 101682,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 15,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 252,
+   "ground_falls": 0,
+   "grasp_steps": 757,
+   "lifted_steps": 573,
+   "stage_steps": [
+    252,
+    618
+   ],
+   "agent_s": 286.4,
+   "seconds": 333.0
+  },
+  {
+   "scene_seed": 101691,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 255,
+   "ground_falls": 0,
+   "grasp_steps": 891,
+   "lifted_steps": 743,
+   "stage_steps": [
+    255,
+    631,
+    1537
+   ],
+   "agent_s": 280.5,
+   "seconds": 330.6
+  },
+  {
+   "scene_seed": 101697,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 959,
+   "lifted_steps": 732,
+   "stage_steps": [
+    317,
+    655,
+    1055
+   ],
+   "agent_s": 282.8,
+   "seconds": 333.0
+  },
+  {
+   "scene_seed": 101726,
+   "success": true,
+   "steps": 1457,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 875,
+   "lifted_steps": 700,
+   "stage_steps": [
+    303,
+    619,
+    985,
+    1448
+   ],
+   "agent_s": 229.8,
+   "seconds": 273.2
+  },
+  {
+   "scene_seed": 101730,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 230,
+   "ground_falls": 0,
+   "grasp_steps": 815,
+   "lifted_steps": 701,
+   "stage_steps": [
+    230,
+    548,
+    916
+   ],
+   "agent_s": 278.5,
+   "seconds": 326.7
+  },
+  {
+   "scene_seed": 101731,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 266,
+   "ground_falls": 0,
+   "grasp_steps": 924,
+   "lifted_steps": 756,
+   "stage_steps": [
+    266,
+    617,
+    978
+   ],
+   "agent_s": 287.3,
+   "seconds": 334.4
+  },
+  {
+   "scene_seed": 101744,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 281,
+   "ground_falls": 0,
+   "grasp_steps": 643,
+   "lifted_steps": 501,
+   "stage_steps": [
+    281,
+    1109
+   ],
+   "agent_s": 282.3,
+   "seconds": 331.6
+  },
+  {
+   "scene_seed": 101782,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 284,
+   "ground_falls": 0,
+   "grasp_steps": 972,
+   "lifted_steps": 718,
+   "stage_steps": [
+    284,
+    666,
+    1022,
+    1522
+   ],
+   "agent_s": 280.0,
+   "seconds": 332.4
+  },
+  {
+   "scene_seed": 101787,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 286,
+   "ground_falls": 0,
+   "grasp_steps": 1016,
+   "lifted_steps": 829,
+   "stage_steps": [
+    286,
+    640,
+    1518
+   ],
+   "agent_s": 279.4,
+   "seconds": 331.8
+  },
+  {
+   "scene_seed": 101797,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 276,
+   "ground_falls": 0,
+   "grasp_steps": 1091,
+   "lifted_steps": 934,
+   "stage_steps": [
+    276,
+    667,
+    1025
+   ],
+   "agent_s": 287.5,
+   "seconds": 337.9
+  },
+  {
+   "scene_seed": 101800,
+   "success": true,
+   "steps": 1472,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 868,
+   "lifted_steps": 706,
+   "stage_steps": [
+    317,
+    635,
+    997,
+    1463
+   ],
+   "agent_s": 230.8,
+   "seconds": 272.8
+  },
+  {
+   "scene_seed": 101808,
+   "success": true,
+   "steps": 1584,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 285,
+   "ground_falls": 0,
+   "grasp_steps": 889,
+   "lifted_steps": 719,
+   "stage_steps": [
+    285,
+    683,
+    1174,
+    1575
+   ],
+   "agent_s": 255.2,
+   "seconds": 300.5
+  },
+  {
+   "scene_seed": 101824,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 278,
+   "ground_falls": 0,
+   "grasp_steps": 877,
+   "lifted_steps": 706,
+   "stage_steps": [
+    278,
+    658,
+    1016,
+    1515
+   ],
+   "agent_s": 287.3,
+   "seconds": 336.8
+  },
+  {
+   "scene_seed": 101836,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 9,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 283,
+   "ground_falls": 1,
+   "grasp_steps": 583,
+   "lifted_steps": 376,
+   "stage_steps": [
+    283,
+    664
+   ],
+   "agent_s": 282.4,
+   "seconds": 329.7
+  },
+  {
+   "scene_seed": 101839,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 312,
+   "ground_falls": 0,
+   "grasp_steps": 973,
+   "lifted_steps": 693,
+   "stage_steps": [
+    312,
+    693,
+    1048
+   ],
+   "agent_s": 290.4,
+   "seconds": 337.5
+  },
+  {
+   "scene_seed": 101845,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 258,
+   "ground_falls": 0,
+   "grasp_steps": 899,
+   "lifted_steps": 742,
+   "stage_steps": [
+    258,
+    628,
+    1514
+   ],
+   "agent_s": 283.8,
+   "seconds": 335.1
+  },
+  {
+   "scene_seed": 101849,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 1,
+   "goal_index": 14,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 316,
+   "ground_falls": 0,
+   "grasp_steps": 553,
+   "lifted_steps": 379,
+   "stage_steps": [
+    316
+   ],
+   "agent_s": 290.0,
+   "seconds": 331.0
+  },
+  {
+   "scene_seed": 101866,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 321,
+   "ground_falls": 0,
+   "grasp_steps": 973,
+   "lifted_steps": 740,
+   "stage_steps": [
+    321,
+    1156,
+    1561
+   ],
+   "agent_s": 290.5,
+   "seconds": 338.3
+  },
+  {
+   "scene_seed": 101870,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 313,
+   "ground_falls": 0,
+   "grasp_steps": 858,
+   "lifted_steps": 682,
+   "stage_steps": [
+    313,
+    637,
+    1597
+   ],
+   "agent_s": 290.0,
+   "seconds": 336.8
+  },
+  {
+   "scene_seed": 101898,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 10,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 674,
+   "lifted_steps": 442,
+   "stage_steps": [
+    319,
+    644
+   ],
+   "agent_s": 290.1,
+   "seconds": 332.7
+  },
+  {
+   "scene_seed": 101932,
+   "success": true,
+   "steps": 1457,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 255,
+   "ground_falls": 0,
+   "grasp_steps": 874,
+   "lifted_steps": 695,
+   "stage_steps": [
+    255,
+    578,
+    1007,
+    1448
+   ],
+   "agent_s": 231.3,
+   "seconds": 274.4
+  },
+  {
+   "scene_seed": 101937,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 316,
+   "ground_falls": 0,
+   "grasp_steps": 797,
+   "lifted_steps": 660,
+   "stage_steps": [
+    316,
+    640,
+    1601
+   ],
+   "agent_s": 285.0,
+   "seconds": 330.1
+  },
+  {
+   "scene_seed": 101945,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 10,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 305,
+   "ground_falls": 0,
+   "grasp_steps": 610,
+   "lifted_steps": 407,
+   "stage_steps": [
+    305,
+    639
+   ],
+   "agent_s": 290.8,
+   "seconds": 333.0
+  },
+  {
+   "scene_seed": 101969,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 309,
+   "ground_falls": 0,
+   "grasp_steps": 749,
+   "lifted_steps": 596,
+   "stage_steps": [
+    309,
+    1040
+   ],
+   "agent_s": 280.4,
+   "seconds": 325.8
+  },
+  {
+   "scene_seed": 101971,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 312,
+   "ground_falls": 0,
+   "grasp_steps": 1031,
+   "lifted_steps": 751,
+   "stage_steps": [
+    312,
+    638,
+    985
+   ],
+   "agent_s": 284.0,
+   "seconds": 335.8
+  },
+  {
+   "scene_seed": 101972,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 267,
+   "ground_falls": 0,
+   "grasp_steps": 765,
+   "lifted_steps": 638,
+   "stage_steps": [
+    267,
+    663,
+    955
+   ],
+   "agent_s": 290.6,
+   "seconds": 334.2
+  },
+  {
+   "scene_seed": 101978,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 902,
+   "lifted_steps": 771,
+   "stage_steps": [
+    304,
+    670,
+    1052
+   ],
+   "agent_s": 286.7,
+   "seconds": 329.9
+  },
+  {
+   "scene_seed": 101987,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 267,
+   "ground_falls": 0,
+   "grasp_steps": 840,
+   "lifted_steps": 610,
+   "stage_steps": [
+    267,
+    604,
+    981
+   ],
+   "agent_s": 289.4,
+   "seconds": 333.5
+  },
+  {
+   "scene_seed": 101995,
+   "success": true,
+   "steps": 1492,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 288,
+   "ground_falls": 0,
+   "grasp_steps": 869,
+   "lifted_steps": 704,
+   "stage_steps": [
+    288,
+    660,
+    1083,
+    1483
+   ],
+   "agent_s": 235.5,
+   "seconds": 273.0
+  },
+  {
+   "scene_seed": 101999,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 306,
+   "ground_falls": 0,
+   "grasp_steps": 962,
+   "lifted_steps": 770,
+   "stage_steps": [
+    306,
+    683,
+    1065
+   ],
+   "agent_s": 285.9,
+   "seconds": 335.3
+  },
+  {
+   "scene_seed": 102027,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 305,
+   "ground_falls": 0,
+   "grasp_steps": 889,
+   "lifted_steps": 653,
+   "stage_steps": [
+    305,
+    697,
+    1045,
+    1375
+   ],
+   "agent_s": 280.1,
+   "seconds": 327.0
+  },
+  {
+   "scene_seed": 102031,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 274,
+   "ground_falls": 0,
+   "grasp_steps": 1031,
+   "lifted_steps": 872,
+   "stage_steps": [
+    274,
+    664,
+    1010
+   ],
+   "agent_s": 283.2,
+   "seconds": 332.4
+  },
+  {
+   "scene_seed": 102040,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 3,
+   "first_placement_step": 256,
+   "ground_falls": 0,
+   "grasp_steps": 880,
+   "lifted_steps": 697,
+   "stage_steps": [
+    256,
+    575,
+    980,
+    1455
+   ],
+   "agent_s": 290.1,
+   "seconds": 336.1
+  },
+  {
+   "scene_seed": 102052,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 315,
+   "ground_falls": 0,
+   "grasp_steps": 1060,
+   "lifted_steps": 760,
+   "stage_steps": [
+    315,
+    682,
+    1031
+   ],
+   "agent_s": 286.3,
+   "seconds": 338.2
+  },
+  {
+   "scene_seed": 102085,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 327,
+   "ground_falls": 0,
+   "grasp_steps": 910,
+   "lifted_steps": 675,
+   "stage_steps": [
+    327,
+    1147,
+    1581
+   ],
+   "agent_s": 280.4,
+   "seconds": 332.5
+  },
+  {
+   "scene_seed": 102105,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 252,
+   "ground_falls": 0,
+   "grasp_steps": 837,
+   "lifted_steps": 685,
+   "stage_steps": [
+    252,
+    975
+   ],
+   "agent_s": 280.7,
+   "seconds": 330.1
+  },
+  {
+   "scene_seed": 102136,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 281,
+   "ground_falls": 0,
+   "grasp_steps": 1010,
+   "lifted_steps": 841,
+   "stage_steps": [
+    281,
+    1024
+   ],
+   "agent_s": 282.3,
+   "seconds": 334.4
+  },
+  {
+   "scene_seed": 102152,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 270,
+   "ground_falls": 0,
+   "grasp_steps": 725,
+   "lifted_steps": 578,
+   "stage_steps": [
+    270,
+    680
+   ],
+   "agent_s": 278.9,
+   "seconds": 326.5
+  },
+  {
+   "scene_seed": 102165,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 315,
+   "ground_falls": 0,
+   "grasp_steps": 854,
+   "lifted_steps": 635,
+   "stage_steps": [
+    315,
+    635
+   ],
+   "agent_s": 288.9,
+   "seconds": 336.4
+  },
+  {
+   "scene_seed": 102183,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 284,
+   "ground_falls": 0,
+   "grasp_steps": 1006,
+   "lifted_steps": 842,
+   "stage_steps": [
+    284,
+    635
+   ],
+   "agent_s": 286.8,
+   "seconds": 336.8
+  },
+  {
+   "scene_seed": 102186,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 280,
+   "ground_falls": 0,
+   "grasp_steps": 886,
+   "lifted_steps": 681,
+   "stage_steps": [
+    280,
+    651,
+    1016,
+    1469
+   ],
+   "agent_s": 281.2,
+   "seconds": 331.1
+  },
+  {
+   "scene_seed": 102188,
+   "success": true,
+   "steps": 1483,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 869,
+   "lifted_steps": 714,
+   "stage_steps": [
+    320,
+    688,
+    1082,
+    1474
+   ],
+   "agent_s": 233.0,
+   "seconds": 276.3
+  },
+  {
+   "scene_seed": 102189,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 774,
+   "lifted_steps": 639,
+   "stage_steps": [
+    304,
+    630,
+    1621
+   ],
+   "agent_s": 279.2,
+   "seconds": 329.4
+  },
+  {
+   "scene_seed": 102192,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 251,
+   "ground_falls": 0,
+   "grasp_steps": 852,
+   "lifted_steps": 693,
+   "stage_steps": [
+    251,
+    583,
+    987,
+    1426
+   ],
+   "agent_s": 288.0,
+   "seconds": 334.9
+  },
+  {
+   "scene_seed": 102193,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 289,
+   "ground_falls": 0,
+   "grasp_steps": 911,
+   "lifted_steps": 739,
+   "stage_steps": [
+    289,
+    662,
+    1075
+   ],
+   "agent_s": 285.6,
+   "seconds": 335.3
+  },
+  {
+   "scene_seed": 102197,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 284,
+   "ground_falls": 0,
+   "grasp_steps": 935,
+   "lifted_steps": 731,
+   "stage_steps": [
+    284,
+    665,
+    1029
+   ],
+   "agent_s": 280.8,
+   "seconds": 332.9
+  },
+  {
+   "scene_seed": 102217,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 314,
+   "ground_falls": 0,
+   "grasp_steps": 783,
+   "lifted_steps": 648,
+   "stage_steps": [
+    314,
+    635,
+    1467
+   ],
+   "agent_s": 288.8,
+   "seconds": 334.5
+  },
+  {
+   "scene_seed": 102221,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 853,
+   "lifted_steps": 701,
+   "stage_steps": [
+    319,
+    661,
+    1661
+   ],
+   "agent_s": 283.0,
+   "seconds": 333.7
+  },
+  {
+   "scene_seed": 102222,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 316,
+   "ground_falls": 0,
+   "grasp_steps": 947,
+   "lifted_steps": 697,
+   "stage_steps": [
+    316,
+    683,
+    1083,
+    1485
+   ],
+   "agent_s": 288.9,
+   "seconds": 335.0
+  },
+  {
+   "scene_seed": 102224,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 21,
+   "goals": 22,
+   "final_count": 1,
+   "first_placement_step": 277,
+   "ground_falls": 0,
+   "grasp_steps": 1044,
+   "lifted_steps": 758,
+   "stage_steps": [
+    277,
+    643,
+    1058
+   ],
+   "agent_s": 282.9,
+   "seconds": 334.9
+  },
+  {
+   "scene_seed": 102227,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 305,
+   "ground_falls": 0,
+   "grasp_steps": 1067,
+   "lifted_steps": 798,
+   "stage_steps": [
+    305,
+    620,
+    1060,
+    1470
+   ],
+   "agent_s": 289.0,
+   "seconds": 339.2
+  },
+  {
+   "scene_seed": 102232,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 926,
+   "lifted_steps": 765,
+   "stage_steps": [
+    317,
+    654,
+    1084
+   ],
+   "agent_s": 287.4,
+   "seconds": 336.3
+  },
+  {
+   "scene_seed": 102243,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 747,
+   "lifted_steps": 595,
+   "stage_steps": [
+    303,
+    623,
+    1063
+   ],
+   "agent_s": 287.7,
+   "seconds": 333.4
+  },
+  {
+   "scene_seed": 102251,
+   "success": true,
+   "steps": 1482,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 286,
+   "ground_falls": 0,
+   "grasp_steps": 860,
+   "lifted_steps": 684,
+   "stage_steps": [
+    286,
+    657,
+    1073,
+    1463
+   ],
+   "agent_s": 229.1,
+   "seconds": 267.6
+  },
+  {
+   "scene_seed": 102254,
+   "success": true,
+   "steps": 1456,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 253,
+   "ground_falls": 0,
+   "grasp_steps": 868,
+   "lifted_steps": 685,
+   "stage_steps": [
+    253,
+    573,
+    985,
+    1438
+   ],
+   "agent_s": 227.2,
+   "seconds": 269.8
+  },
+  {
+   "scene_seed": 102284,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 257,
+   "ground_falls": 0,
+   "grasp_steps": 912,
+   "lifted_steps": 740,
+   "stage_steps": [
+    257,
+    761,
+    1767
+   ],
+   "agent_s": 283.6,
+   "seconds": 332.3
+  },
+  {
+   "scene_seed": 102307,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 309,
+   "ground_falls": 0,
+   "grasp_steps": 973,
+   "lifted_steps": 806,
+   "stage_steps": [
+    309,
+    687,
+    1044
+   ],
+   "agent_s": 289.0,
+   "seconds": 338.3
+  },
+  {
+   "scene_seed": 102317,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 286,
+   "ground_falls": 2,
+   "grasp_steps": 972,
+   "lifted_steps": 719,
+   "stage_steps": [
+    286,
+    660,
+    1032
+   ],
+   "agent_s": 284.1,
+   "seconds": 336.6
+  },
+  {
+   "scene_seed": 102329,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 248,
+   "ground_falls": 0,
+   "grasp_steps": 979,
+   "lifted_steps": 781,
+   "stage_steps": [
+    248,
+    630,
+    1053
+   ],
+   "agent_s": 289.0,
+   "seconds": 338.2
+  },
+  {
+   "scene_seed": 102330,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 937,
+   "lifted_steps": 740,
+   "stage_steps": [
+    304,
+    678,
+    1040
+   ],
+   "agent_s": 284.2,
+   "seconds": 332.2
+  },
+  {
+   "scene_seed": 102331,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 300,
+   "ground_falls": 0,
+   "grasp_steps": 814,
+   "lifted_steps": 645,
+   "stage_steps": [
+    300,
+    626,
+    1700
+   ],
+   "agent_s": 288.7,
+   "seconds": 333.6
+  },
+  {
+   "scene_seed": 102337,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 301,
+   "ground_falls": 1,
+   "grasp_steps": 943,
+   "lifted_steps": 637,
+   "stage_steps": [
+    301,
+    638,
+    1017
+   ],
+   "agent_s": 284.4,
+   "seconds": 333.9
+  },
+  {
+   "scene_seed": 102352,
+   "success": true,
+   "steps": 1447,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 307,
+   "ground_falls": 0,
+   "grasp_steps": 857,
+   "lifted_steps": 690,
+   "stage_steps": [
+    307,
+    681,
+    1043,
+    1436
+   ],
+   "agent_s": 226.2,
+   "seconds": 266.4
+  },
+  {
+   "scene_seed": 102359,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 10,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 293,
+   "ground_falls": 0,
+   "grasp_steps": 472,
+   "lifted_steps": 365,
+   "stage_steps": [
+    293,
+    682
+   ],
+   "agent_s": 281.9,
+   "seconds": 330.0
+  },
+  {
+   "scene_seed": 102377,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 245,
+   "ground_falls": 0,
+   "grasp_steps": 711,
+   "lifted_steps": 584,
+   "stage_steps": [
+    245,
+    1697
+   ],
+   "agent_s": 287.7,
+   "seconds": 332.1
+  },
+  {
+   "scene_seed": 102390,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 272,
+   "ground_falls": 0,
+   "grasp_steps": 731,
+   "lifted_steps": 610,
+   "stage_steps": [
+    272,
+    648,
+    1003
+   ],
+   "agent_s": 279.7,
+   "seconds": 327.3
+  },
+  {
+   "scene_seed": 102394,
+   "success": true,
+   "steps": 1448,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 314,
+   "ground_falls": 0,
+   "grasp_steps": 856,
+   "lifted_steps": 685,
+   "stage_steps": [
+    314,
+    639,
+    1052,
+    1439
+   ],
+   "agent_s": 230.3,
+   "seconds": 272.6
+  },
+  {
+   "scene_seed": 102395,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 323,
+   "ground_falls": 0,
+   "grasp_steps": 972,
+   "lifted_steps": 759,
+   "stage_steps": [
+    323,
+    647,
+    1011,
+    1475
+   ],
+   "agent_s": 279.5,
+   "seconds": 326.9
+  },
+  {
+   "scene_seed": 102399,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 839,
+   "lifted_steps": 607,
+   "stage_steps": [
+    319,
+    1147,
+    1574
+   ],
+   "agent_s": 279.5,
+   "seconds": 331.8
+  },
+  {
+   "scene_seed": 102400,
+   "success": true,
+   "steps": 1445,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 250,
+   "ground_falls": 0,
+   "grasp_steps": 850,
+   "lifted_steps": 697,
+   "stage_steps": [
+    250,
+    576,
+    981,
+    1436
+   ],
+   "agent_s": 225.6,
+   "seconds": 266.9
+  },
+  {
+   "scene_seed": 102404,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 21,
+   "goals": 22,
+   "final_count": 2,
+   "first_placement_step": 259,
+   "ground_falls": 0,
+   "grasp_steps": 664,
+   "lifted_steps": 533,
+   "stage_steps": [
+    259,
+    650
+   ],
+   "agent_s": 282.3,
+   "seconds": 331.4
+  },
+  {
+   "scene_seed": 102418,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 299,
+   "ground_falls": 0,
+   "grasp_steps": 632,
+   "lifted_steps": 481,
+   "stage_steps": [
+    299,
+    626
+   ],
+   "agent_s": 288.0,
+   "seconds": 334.1
+  },
+  {
+   "scene_seed": 102422,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 5,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 313,
+   "ground_falls": 0,
+   "grasp_steps": 717,
+   "lifted_steps": 480,
+   "stage_steps": [
+    313,
+    1162
+   ],
+   "agent_s": 281.5,
+   "seconds": 327.9
+  },
+  {
+   "scene_seed": 102435,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 941,
+   "lifted_steps": 753,
+   "stage_steps": [
+    304,
+    631
+   ],
+   "agent_s": 285.7,
+   "seconds": 337.1
+  },
+  {
+   "scene_seed": 102449,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 271,
+   "ground_falls": 0,
+   "grasp_steps": 720,
+   "lifted_steps": 552,
+   "stage_steps": [
+    271,
+    729
+   ],
+   "agent_s": 279.2,
+   "seconds": 329.3
+  },
+  {
+   "scene_seed": 102457,
+   "success": true,
+   "steps": 1492,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 283,
+   "ground_falls": 0,
+   "grasp_steps": 871,
+   "lifted_steps": 696,
+   "stage_steps": [
+    283,
+    658,
+    1081,
+    1483
+   ],
+   "agent_s": 239.5,
+   "seconds": 281.2
+  },
+  {
+   "scene_seed": 102461,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 3,
+   "first_placement_step": 306,
+   "ground_falls": 0,
+   "grasp_steps": 860,
+   "lifted_steps": 697,
+   "stage_steps": [
+    306,
+    636,
+    986,
+    1509
+   ],
+   "agent_s": 286.2,
+   "seconds": 334.4
+  },
+  {
+   "scene_seed": 102477,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 306,
+   "ground_falls": 1,
+   "grasp_steps": 930,
+   "lifted_steps": 770,
+   "stage_steps": [
+    306,
+    627,
+    1108,
+    1514
+   ],
+   "agent_s": 280.3,
+   "seconds": 331.2
+  },
+  {
+   "scene_seed": 102480,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 278,
+   "ground_falls": 0,
+   "grasp_steps": 957,
+   "lifted_steps": 742,
+   "stage_steps": [
+    278,
+    646,
+    1015
+   ],
+   "agent_s": 290.2,
+   "seconds": 338.3
+  },
+  {
+   "scene_seed": 102486,
+   "success": true,
+   "steps": 1450,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 862,
+   "lifted_steps": 690,
+   "stage_steps": [
+    303,
+    676,
+    1059,
+    1441
+   ],
+   "agent_s": 228.8,
+   "seconds": 271.5
+  },
+  {
+   "scene_seed": 102489,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 281,
+   "ground_falls": 0,
+   "grasp_steps": 988,
+   "lifted_steps": 858,
+   "stage_steps": [
+    281,
+    601,
+    1065
+   ],
+   "agent_s": 289.2,
+   "seconds": 337.8
+  },
+  {
+   "scene_seed": 102495,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 258,
+   "ground_falls": 0,
+   "grasp_steps": 971,
+   "lifted_steps": 789,
+   "stage_steps": [
+    258,
+    629,
+    995
+   ],
+   "agent_s": 283.6,
+   "seconds": 335.1
+  },
+  {
+   "scene_seed": 102500,
+   "success": true,
+   "steps": 1446,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 313,
+   "ground_falls": 0,
+   "grasp_steps": 840,
+   "lifted_steps": 695,
+   "stage_steps": [
+    313,
+    637,
+    1054,
+    1434
+   ],
+   "agent_s": 233.5,
+   "seconds": 274.3
+  },
+  {
+   "scene_seed": 102511,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 305,
+   "ground_falls": 0,
+   "grasp_steps": 839,
+   "lifted_steps": 654,
+   "stage_steps": [
+    305,
+    632,
+    983
+   ],
+   "agent_s": 280.1,
+   "seconds": 328.1
+  },
+  {
+   "scene_seed": 102536,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 300,
+   "ground_falls": 0,
+   "grasp_steps": 964,
+   "lifted_steps": 770,
+   "stage_steps": [
+    300,
+    675,
+    1033
+   ],
+   "agent_s": 279.4,
+   "seconds": 329.0
+  },
+  {
+   "scene_seed": 102538,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 319,
+   "ground_falls": 0,
+   "grasp_steps": 811,
+   "lifted_steps": 677,
+   "stage_steps": [
+    319,
+    644
+   ],
+   "agent_s": 287.5,
+   "seconds": 333.9
+  },
+  {
+   "scene_seed": 102539,
+   "success": true,
+   "steps": 1491,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 285,
+   "ground_falls": 0,
+   "grasp_steps": 872,
+   "lifted_steps": 697,
+   "stage_steps": [
+    285,
+    663,
+    1074,
+    1472
+   ],
+   "agent_s": 239.3,
+   "seconds": 281.8
+  },
+  {
+   "scene_seed": 102557,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 295,
+   "ground_falls": 0,
+   "grasp_steps": 893,
+   "lifted_steps": 717,
+   "stage_steps": [
+    295,
+    628,
+    1003
+   ],
+   "agent_s": 283.9,
+   "seconds": 331.8
+  },
+  {
+   "scene_seed": 102587,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 284,
+   "ground_falls": 0,
+   "grasp_steps": 897,
+   "lifted_steps": 683,
+   "stage_steps": [
+    284,
+    594,
+    1006
+   ],
+   "agent_s": 282.3,
+   "seconds": 330.4
+  },
+  {
+   "scene_seed": 102590,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 250,
+   "ground_falls": 0,
+   "grasp_steps": 770,
+   "lifted_steps": 632,
+   "stage_steps": [
+    250,
+    639
+   ],
+   "agent_s": 290.8,
+   "seconds": 336.6
+  },
+  {
+   "scene_seed": 102601,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 0,
+   "goal_index": 9,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": null,
+   "ground_falls": 0,
+   "grasp_steps": 243,
+   "lifted_steps": 143,
+   "stage_steps": [],
+   "agent_s": 284.2,
+   "seconds": 330.6
+  },
+  {
+   "scene_seed": 102626,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 838,
+   "lifted_steps": 687,
+   "stage_steps": [
+    320,
+    681,
+    1662
+   ],
+   "agent_s": 287.9,
+   "seconds": 332.5
+  },
+  {
+   "scene_seed": 102650,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 714,
+   "lifted_steps": 571,
+   "stage_steps": [
+    303,
+    637,
+    1608
+   ],
+   "agent_s": 289.3,
+   "seconds": 335.2
+  },
+  {
+   "scene_seed": 102657,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 322,
+   "ground_falls": 0,
+   "grasp_steps": 947,
+   "lifted_steps": 737,
+   "stage_steps": [
+    322,
+    677,
+    1474
+   ],
+   "agent_s": 287.8,
+   "seconds": 336.2
+  },
+  {
+   "scene_seed": 102686,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 14,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 294,
+   "ground_falls": 0,
+   "grasp_steps": 716,
+   "lifted_steps": 559,
+   "stage_steps": [
+    294,
+    631,
+    1066
+   ],
+   "agent_s": 285.3,
+   "seconds": 333.2
+  },
+  {
+   "scene_seed": 102693,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 13,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 873,
+   "lifted_steps": 707,
+   "stage_steps": [
+    317,
+    640,
+    1691
+   ],
+   "agent_s": 285.0,
+   "seconds": 334.4
+  },
+  {
+   "scene_seed": 102697,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 1,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 934,
+   "lifted_steps": 704,
+   "stage_steps": [
+    303,
+    699,
+    1047
+   ],
+   "agent_s": 276.6,
+   "seconds": 320.6
+  },
+  {
+   "scene_seed": 102704,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 683,
+   "lifted_steps": 546,
+   "stage_steps": [
+    304,
+    617,
+    1593
+   ],
+   "agent_s": 282.3,
+   "seconds": 331.5
+  },
+  {
+   "scene_seed": 102716,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 11,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 304,
+   "ground_falls": 0,
+   "grasp_steps": 556,
+   "lifted_steps": 415,
+   "stage_steps": [
+    304,
+    676
+   ],
+   "agent_s": 279.0,
+   "seconds": 327.8
+  },
+  {
+   "scene_seed": 102718,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 299,
+   "ground_falls": 0,
+   "grasp_steps": 837,
+   "lifted_steps": 644,
+   "stage_steps": [
+    299,
+    620,
+    1691
+   ],
+   "agent_s": 288.0,
+   "seconds": 336.5
+  },
+  {
+   "scene_seed": 102724,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 21,
+   "goals": 22,
+   "final_count": 1,
+   "first_placement_step": 256,
+   "ground_falls": 0,
+   "grasp_steps": 623,
+   "lifted_steps": 521,
+   "stage_steps": [
+    256,
+    657,
+    1061
+   ],
+   "agent_s": 279.1,
+   "seconds": 328.5
+  },
+  {
+   "scene_seed": 102725,
+   "success": true,
+   "steps": 1461,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 246,
+   "ground_falls": 0,
+   "grasp_steps": 859,
+   "lifted_steps": 694,
+   "stage_steps": [
+    246,
+    567,
+    984,
+    1452
+   ],
+   "agent_s": 227.6,
+   "seconds": 272.7
+  },
+  {
+   "scene_seed": 102732,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 1,
+   "goal_index": 17,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 247,
+   "ground_falls": 0,
+   "grasp_steps": 551,
+   "lifted_steps": 401,
+   "stage_steps": [
+    247
+   ],
+   "agent_s": 286.2,
+   "seconds": 334.9
+  },
+  {
+   "scene_seed": 102743,
+   "success": true,
+   "steps": 1473,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 255,
+   "ground_falls": 0,
+   "grasp_steps": 863,
+   "lifted_steps": 710,
+   "stage_steps": [
+    255,
+    572,
+    984,
+    1443
+   ],
+   "agent_s": 232.1,
+   "seconds": 270.1
+  },
+  {
+   "scene_seed": 102745,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 255,
+   "ground_falls": 0,
+   "grasp_steps": 901,
+   "lifted_steps": 704,
+   "stage_steps": [
+    255,
+    577,
+    992
+   ],
+   "agent_s": 280.9,
+   "seconds": 332.8
+  },
+  {
+   "scene_seed": 102752,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 21,
+   "goals": 22,
+   "final_count": 2,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 880,
+   "lifted_steps": 761,
+   "stage_steps": [
+    298,
+    620
+   ],
+   "agent_s": 287.8,
+   "seconds": 336.7
+  },
+  {
+   "scene_seed": 102759,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 257,
+   "ground_falls": 0,
+   "grasp_steps": 935,
+   "lifted_steps": 729,
+   "stage_steps": [
+    257,
+    636,
+    1017
+   ],
+   "agent_s": 279.5,
+   "seconds": 331.7
+  },
+  {
+   "scene_seed": 102766,
+   "success": true,
+   "steps": 1446,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 307,
+   "ground_falls": 0,
+   "grasp_steps": 857,
+   "lifted_steps": 706,
+   "stage_steps": [
+    307,
+    630,
+    989,
+    1434
+   ],
+   "agent_s": 229.2,
+   "seconds": 270.5
+  },
+  {
+   "scene_seed": 102780,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 329,
+   "ground_falls": 0,
+   "grasp_steps": 799,
+   "lifted_steps": 637,
+   "stage_steps": [
+    329,
+    656,
+    1494
+   ],
+   "agent_s": 286.7,
+   "seconds": 334.9
+  },
+  {
+   "scene_seed": 102787,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 1,
+   "goal_index": 16,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 279,
+   "ground_falls": 0,
+   "grasp_steps": 576,
+   "lifted_steps": 407,
+   "stage_steps": [
+    279
+   ],
+   "agent_s": 289.0,
+   "seconds": 332.5
+  },
+  {
+   "scene_seed": 102808,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 3,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 802,
+   "lifted_steps": 643,
+   "stage_steps": [
+    298,
+    630,
+    1791
+   ],
+   "agent_s": 279.9,
+   "seconds": 331.6
+  },
+  {
+   "scene_seed": 102818,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 302,
+   "ground_falls": 0,
+   "grasp_steps": 872,
+   "lifted_steps": 684,
+   "stage_steps": [
+    302,
+    693,
+    1041,
+    1430
+   ],
+   "agent_s": 286.1,
+   "seconds": 336.2
+  },
+  {
+   "scene_seed": 102824,
+   "success": true,
+   "steps": 1472,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 284,
+   "ground_falls": 0,
+   "grasp_steps": 870,
+   "lifted_steps": 689,
+   "stage_steps": [
+    284,
+    656,
+    1067,
+    1463
+   ],
+   "agent_s": 238.3,
+   "seconds": 279.8
+  },
+  {
+   "scene_seed": 102827,
+   "success": true,
+   "steps": 1449,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 257,
+   "ground_falls": 0,
+   "grasp_steps": 867,
+   "lifted_steps": 710,
+   "stage_steps": [
+    257,
+    571,
+    986,
+    1440
+   ],
+   "agent_s": 232.7,
+   "seconds": 273.5
+  },
+  {
+   "scene_seed": 102834,
+   "success": true,
+   "steps": 1469,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 274,
+   "ground_falls": 0,
+   "grasp_steps": 856,
+   "lifted_steps": 692,
+   "stage_steps": [
+    274,
+    661,
+    1067,
+    1460
+   ],
+   "agent_s": 232.6,
+   "seconds": 275.9
+  },
+  {
+   "scene_seed": 102844,
+   "success": true,
+   "steps": 1481,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 322,
+   "ground_falls": 0,
+   "grasp_steps": 871,
+   "lifted_steps": 701,
+   "stage_steps": [
+    322,
+    692,
+    1074,
+    1462
+   ],
+   "agent_s": 240.1,
+   "seconds": 280.4
+  },
+  {
+   "scene_seed": 102848,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 311,
+   "ground_falls": 0,
+   "grasp_steps": 986,
+   "lifted_steps": 732,
+   "stage_steps": [
+    311,
+    689,
+    1070
+   ],
+   "agent_s": 279.7,
+   "seconds": 331.0
+  },
+  {
+   "scene_seed": 102853,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 300,
+   "ground_falls": 0,
+   "grasp_steps": 880,
+   "lifted_steps": 681,
+   "stage_steps": [
+    300,
+    634,
+    1001
+   ],
+   "agent_s": 276.5,
+   "seconds": 328.4
+  },
+  {
+   "scene_seed": 102864,
+   "success": true,
+   "steps": 1470,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 255,
+   "ground_falls": 0,
+   "grasp_steps": 872,
+   "lifted_steps": 710,
+   "stage_steps": [
+    255,
+    579,
+    985,
+    1461
+   ],
+   "agent_s": 235.6,
+   "seconds": 275.1
+  },
+  {
+   "scene_seed": 102871,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 976,
+   "lifted_steps": 783,
+   "stage_steps": [
+    317,
+    647,
+    1000
+   ],
+   "agent_s": 279.1,
+   "seconds": 324.8
+  },
+  {
+   "scene_seed": 102880,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 268,
+   "ground_falls": 0,
+   "grasp_steps": 755,
+   "lifted_steps": 613,
+   "stage_steps": [
+    268,
+    608,
+    1766
+   ],
+   "agent_s": 273.5,
+   "seconds": 319.8
+  },
+  {
+   "scene_seed": 102933,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 307,
+   "ground_falls": 1,
+   "grasp_steps": 961,
+   "lifted_steps": 733,
+   "stage_steps": [
+    307,
+    636,
+    987
+   ],
+   "agent_s": 278.5,
+   "seconds": 325.0
+  },
+  {
+   "scene_seed": 102956,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 302,
+   "ground_falls": 1,
+   "grasp_steps": 891,
+   "lifted_steps": 693,
+   "stage_steps": [
+    302,
+    677,
+    1041
+   ],
+   "agent_s": 272.8,
+   "seconds": 322.4
+  },
+  {
+   "scene_seed": 102957,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 10,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 299,
+   "ground_falls": 0,
+   "grasp_steps": 613,
+   "lifted_steps": 406,
+   "stage_steps": [
+    299,
+    646
+   ],
+   "agent_s": 273.3,
+   "seconds": 311.7
+  },
+  {
+   "scene_seed": 102986,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 789,
+   "lifted_steps": 621,
+   "stage_steps": [
+    303,
+    634,
+    1072
+   ],
+   "agent_s": 275.3,
+   "seconds": 319.2
+  },
+  {
+   "scene_seed": 102988,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 16,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 282,
+   "ground_falls": 0,
+   "grasp_steps": 533,
+   "lifted_steps": 418,
+   "stage_steps": [
+    282,
+    663
+   ],
+   "agent_s": 274.4,
+   "seconds": 314.7
+  },
+  {
+   "scene_seed": 102989,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 932,
+   "lifted_steps": 685,
+   "stage_steps": [
+    298,
+    671,
+    1036,
+    1428
+   ],
+   "agent_s": 268.3,
+   "seconds": 312.8
+  },
+  {
+   "scene_seed": 102998,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 2,
+   "first_placement_step": 251,
+   "ground_falls": 0,
+   "grasp_steps": 792,
+   "lifted_steps": 651,
+   "stage_steps": [
+    251,
+    626,
+    1749
+   ],
+   "agent_s": 264.6,
+   "seconds": 311.1
+  },
+  {
+   "scene_seed": 103002,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 870,
+   "lifted_steps": 633,
+   "stage_steps": [
+    320,
+    1111
+   ],
+   "agent_s": 260.6,
+   "seconds": 308.4
+  },
+  {
+   "scene_seed": 103026,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 14,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 282,
+   "ground_falls": 0,
+   "grasp_steps": 820,
+   "lifted_steps": 627,
+   "stage_steps": [
+    282,
+    669,
+    1457
+   ],
+   "agent_s": 259.1,
+   "seconds": 306.4
+  },
+  {
+   "scene_seed": 103032,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 269,
+   "ground_falls": 0,
+   "grasp_steps": 927,
+   "lifted_steps": 732,
+   "stage_steps": [
+    269,
+    628,
+    1031
+   ],
+   "agent_s": 251.3,
+   "seconds": 298.7
+  },
+  {
+   "scene_seed": 103039,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 950,
+   "lifted_steps": 800,
+   "stage_steps": [
+    317,
+    630,
+    1051
+   ],
+   "agent_s": 249.9,
+   "seconds": 296.2
+  },
+  {
+   "scene_seed": 103084,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 273,
+   "ground_falls": 0,
+   "grasp_steps": 1047,
+   "lifted_steps": 860,
+   "stage_steps": [
+    273,
+    654,
+    1007
+   ],
+   "agent_s": 246.3,
+   "seconds": 288.5
+  },
+  {
+   "scene_seed": 103099,
+   "success": true,
+   "steps": 1456,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 303,
+   "ground_falls": 0,
+   "grasp_steps": 867,
+   "lifted_steps": 694,
+   "stage_steps": [
+    303,
+    623,
+    979,
+    1447
+   ],
+   "agent_s": 216.6,
+   "seconds": 258.6
+  },
+  {
+   "scene_seed": 103105,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 10,
+   "goals": 22,
+   "final_count": 2,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 507,
+   "lifted_steps": 412,
+   "stage_steps": [
+    298,
+    631
+   ],
+   "agent_s": 244.4,
+   "seconds": 282.7
+  },
+  {
+   "scene_seed": 103122,
+   "success": true,
+   "steps": 1446,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 298,
+   "ground_falls": 0,
+   "grasp_steps": 860,
+   "lifted_steps": 691,
+   "stage_steps": [
+    298,
+    621,
+    983,
+    1432
+   ],
+   "agent_s": 210.6,
+   "seconds": 253.0
+  },
+  {
+   "scene_seed": 103125,
+   "success": true,
+   "steps": 1482,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 320,
+   "ground_falls": 0,
+   "grasp_steps": 871,
+   "lifted_steps": 704,
+   "stage_steps": [
+    320,
+    697,
+    1057,
+    1461
+   ],
+   "agent_s": 207.0,
+   "seconds": 246.2
+  },
+  {
+   "scene_seed": 103141,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 15,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 287,
+   "ground_falls": 0,
+   "grasp_steps": 738,
+   "lifted_steps": 609,
+   "stage_steps": [
+    287,
+    685,
+    1170
+   ],
+   "agent_s": 209.5,
+   "seconds": 248.4
+  },
+  {
+   "scene_seed": 103154,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 2,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 288,
+   "ground_falls": 0,
+   "grasp_steps": 830,
+   "lifted_steps": 699,
+   "stage_steps": [
+    288,
+    670
+   ],
+   "agent_s": 208.1,
+   "seconds": 245.3
+  },
+  {
+   "scene_seed": 103180,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 15,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 285,
+   "ground_falls": 0,
+   "grasp_steps": 729,
+   "lifted_steps": 562,
+   "stage_steps": [
+    285,
+    604,
+    1075
+   ],
+   "agent_s": 205.5,
+   "seconds": 243.8
+  },
+  {
+   "scene_seed": 103184,
+   "success": true,
+   "steps": 1474,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 257,
+   "ground_falls": 0,
+   "grasp_steps": 866,
+   "lifted_steps": 717,
+   "stage_steps": [
+    257,
+    579,
+    993,
+    1465
+   ],
+   "agent_s": 191.0,
+   "seconds": 228.7
+  },
+  {
+   "scene_seed": 103185,
+   "success": true,
+   "steps": 1512,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 4,
+   "first_placement_step": 297,
+   "ground_falls": 0,
+   "grasp_steps": 890,
+   "lifted_steps": 711,
+   "stage_steps": [
+    297,
+    690,
+    1086,
+    1503
+   ],
+   "agent_s": 190.7,
+   "seconds": 227.2
+  },
+  {
+   "scene_seed": 103190,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 316,
+   "ground_falls": 0,
+   "grasp_steps": 1005,
+   "lifted_steps": 779,
+   "stage_steps": [
+    316,
+    652,
+    1004
+   ],
+   "agent_s": 200.9,
+   "seconds": 239.0
+  },
+  {
+   "scene_seed": 103203,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 2,
+   "first_placement_step": 284,
+   "ground_falls": 0,
+   "grasp_steps": 935,
+   "lifted_steps": 704,
+   "stage_steps": [
+    284,
+    1104,
+    1666
+   ],
+   "agent_s": 195.7,
+   "seconds": 233.5
+  },
+  {
+   "scene_seed": 103208,
+   "success": true,
+   "steps": 1468,
+   "max_placed": 4,
+   "goal_index": 17,
+   "goals": 18,
+   "final_count": 4,
+   "first_placement_step": 252,
+   "ground_falls": 0,
+   "grasp_steps": 866,
+   "lifted_steps": 709,
+   "stage_steps": [
+    252,
+    638,
+    987,
+    1459
+   ],
+   "agent_s": 183.6,
+   "seconds": 217.3
+  },
+  {
+   "scene_seed": 103222,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 4,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 0,
+   "first_placement_step": 289,
+   "ground_falls": 0,
+   "grasp_steps": 939,
+   "lifted_steps": 743,
+   "stage_steps": [
+    289,
+    611,
+    1069,
+    1542
+   ],
+   "agent_s": 190.8,
+   "seconds": 227.0
+  },
+  {
+   "scene_seed": 103224,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 3,
+   "first_placement_step": 312,
+   "ground_falls": 0,
+   "grasp_steps": 883,
+   "lifted_steps": 756,
+   "stage_steps": [
+    312,
+    631,
+    983
+   ],
+   "agent_s": 183.9,
+   "seconds": 216.9
+  },
+  {
+   "scene_seed": 103240,
+   "success": false,
+   "steps": 1795,
+   "max_placed": 3,
+   "goal_index": 18,
+   "goals": 19,
+   "final_count": 1,
+   "first_placement_step": 317,
+   "ground_falls": 0,
+   "grasp_steps": 871,
+   "lifted_steps": 713,
+   "stage_steps": [
+    317,
+    649,
+    1011
+   ],
+   "agent_s": 178.8,
+   "seconds": 213.5
+  }
+ ]
+}

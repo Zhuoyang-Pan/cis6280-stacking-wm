@@ -25,7 +25,7 @@ MUJOCO_GL=egl .venv/bin/python -m assignment.training.planning.evaluate checkpoi
   --gpus 0,1,2,3 --workers 32
 ```
 
-For the held-out scenes, replace `--goals` and the scene arguments with the ones the staff post. The `evaluate.py` JSONs behind the numbers in the report are in [`results/`](results): `baseline/` (released policy and baseline planner), `planning/` (planner with the released policy and its ablations), `training/` (our policies; `dg256-val300-t01` is the submitted agent on the 300 validation scenes) and `unseen100/`.
+For the held-out scenes, replace `--goals` and the scene arguments with the ones the staff post. The `evaluate.py` JSONs behind the numbers in the report are in [`results/`](results): `baseline/` (released policy and baseline planner), `planning/` (planner with the released policy and its ablations), `training/` (our policies; `dg256-val300-t01` is the submitted agent on the 300 validation scenes) and `unseen100/`. [`EXPERIMENTS.md`](EXPERIMENTS.md) maps every number in the report to its command and files, and `python scripts/check_report_numbers.py` recomputes them.
 
 ## Course Assignment
 
